@@ -351,3 +351,4 @@ EXTRA.update({
 "猛火":"Fury","王牌":"Ace","速射":"Rapid Fire","远望":"Far Sight","财源":"Fortune","迟缓力场":"Slow Field","破甲":"Sunder","修缮":"Rebuild",
 "之后出场的敌人速度":"Later enemies' speed","之后出场的敌人生命":"Later enemies' HP","城墙上限 +40 并回满":"Wall max +40 and fully repaired",
 })
+EXTRA["战利品"]="Spoils"
