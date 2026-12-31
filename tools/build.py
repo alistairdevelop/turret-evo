@@ -4,7 +4,7 @@ import re,json,os,sys
 import opencc
 here=os.path.dirname(os.path.abspath(__file__));root=os.path.dirname(here)
 sys.path.insert(0,here)
-from en import EN
+from en import EN,EXTRA
 src=open(os.path.join(root,'index.html'),encoding='utf-8').read()
 keys=json.load(open(os.path.join(here,'keys.json'),encoding='utf-8'))
 C=r'\u4e00-\u9fff\u3000-\u303f\uff00-\uffef「」、…①②③④·×％'
@@ -13,6 +13,8 @@ pat=re.compile('['+C+'](?:(?:'+PH+r'|[^\'"`<>\n$\\;]|\$(?!\{)){0,90}?['+C+'])*')
 def q(t):
     t=t.replace("'","’");t=re.sub(r'(^|[\s(])"',r'\1“',t);return t.replace('"','”')
 table={k:q(EN[i]) for i,k in enumerate(keys) if i in EN and EN[i] is not None}
+table.update({k:q(v) for k,v in EXTRA.items()})
+old='共 29 种型号';table[keys[0].replace(old,old+'，另有 3 种隐藏型号')]=q(EN[0].replace('29 forms in all','29 forms in all plus 3 hidden ones'))
 missing={}
 def tr(text):
     def rep(m):

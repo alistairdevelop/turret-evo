@@ -292,3 +292,24 @@ EN={
 360:": ",
 361:"; ",
 }
+
+# 新增文字直接用原文作键
+EXTRA={
+"。它不会主动攻击，过一阵子就会离开；点它（或按 F）就会激怒它，它会向主炮开火。在 24 秒内击倒它，可以得到大量金币、稀有芯片，或者正常进化树里没有的隐藏型号":". It never attacks first and leaves after a while; tap it (or press F) to provoke it and it will fire at the main turret. Destroy it within 24 seconds for a pile of coins, rare chips, or a hidden form that is not on the normal evolution tree",
+"第 3 波起，场上偶尔会出现一座":"From wave 3, the field sometimes hosts a ",
+"中立炮台":"neutral turret",
+"三道光束贯穿敌人，击中后闪电再弹跳两次":"Three piercing beams; lightning jumps twice on hit",
+"两发追踪弹，暴击率高，击中后闪电弹跳":"Two homing shots, high crit chance, lightning on hit",
+"八支炮管向四面八方齐射，炮弹会转向追踪敌人":"Eight barrels fire in every direction and the shells curve towards enemies",
+"隐藏进化：选一个型号":"Hidden evolution: choose a form",
+"中立炮台被激怒！":"Neutral turret provoked!",
+"中立炮台撤退了":"Neutral turret withdrew",
+"中立炮台宝藏":"Neutral turret loot",
+"隐藏型号强化":"Hidden form upgraded",
+"稀有芯片":"Rare chips",
+"点击挑战":"Tap to fight",
+"隐藏型号":"Hidden form",
+"棱镜炮":"Prism",
+"星环炮":"Star Ring",
+"收割者":"Reaper",
+}
