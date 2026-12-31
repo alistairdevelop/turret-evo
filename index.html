@@ -127,9 +127,9 @@ const ET={norm:{n:'方块',hp:24,spd:34,atk:6,size:13,xp:3,sides:4,c:['#5fd3bc',
  boss:{n:'霸主',hp:340,spd:12,atk:26,size:30,xp:60,armor:1.5,sides:5,c:['#e05cc0','#9c3a84']}};
 const COST={norm:1,fast:1,fly:1.5,tank:4,cat:3,gun:2.5,split:3};
 const MODES={classic:{n:'经典防线',d:'无尽模式。操控主炮、布置副炮台，看你能撑到第几波。'},
- blitz:{n:'闪电十波',d:'只有十波，但敌人又快又多、波与波之间几乎不停。守住就算胜利，城墙剩得愈多分数愈高。',evAt:5,evGap:3,spd:1.35,bud:1.8,ramp:1.4,coin:160,win:10,gap:1.5,every:2},
- solo:{n:'孤胆主炮',d:'不能放副炮台。主炮火力和生命大幅提升、进化更早，全靠走位和瞄准。金币会自动用来修补城墙。',evAt:6,noT:1,hero:2,hhp:2,evo:[2,5,9],bud:.8,xp:.8},
- boss:{n:'霸主连战',d:'每一波都有霸主带队，杂兵较少。开局资金较多，要尽快把火力堆起来。',evAt:5,coin:240,bossAll:1,bud:.45,every:2}};
+ blitz:{n:'闪电十波',d:'只有十波，但敌人又快又多、波与波之间几乎不停。守住就算胜利，城墙剩得愈多分数愈高。',evAt:5,evGap:3,spd:1.35,bud:1.9,ramp:1.45,coin:160,win:10,gap:1.5,every:2},
+ solo:{n:'孤胆主炮',d:'不能放副炮台。主炮火力和生命大幅提升、进化更早，全靠走位和瞄准。金币用来修补城墙。',evAt:6,noT:1,hero:1.75,hhp:2,evo:[2,5,9],bud:.95,xp:.8},
+ boss:{n:'霸主连战',d:'每一波都有霸主带队，杂兵较少。开局资金较多，要尽快把火力堆起来。',evAt:5,coin:240,bossAll:1,bud:.6,bhp:1.6,every:2}};
 let MODE='classic',MO=MODES.classic;const sfx=()=>MODE==='classic'?'':'-'+MODE;
 const THEMES=[{n:'深海',bg:'#10293a',lane:'#16405a',grid:'rgba(120,220,255,.08)',wall:'#c9b27c',glow:'80,200,255'},
  {n:'黄昏',bg:'#2a1b3d',lane:'#3b2553',grid:'rgba(255,170,120,.09)',wall:'#e0a96d',glow:'255,150,90'},
@@ -140,12 +140,12 @@ const themeOf=w=>THEMES[Math.floor((Math.max(1,w)-1)/(MO.every||5))%THEMES.lengt
 const MODS=[{n:'富矿',d:'击倒敌人的金币 +30%',coin:1.3},{n:'急行军',d:'敌人速度 +20%，生命 -20%',spd:1.2,hp:.8},{n:'廉价工事',d:'放置副炮台便宜 30%',cost:.7},
  {n:'王牌主炮',d:'主炮伤害 +35%，副炮台伤害 -15%',hero:1.35,tur:.85},{n:'钢铁洪流',d:'敌人生命 +25%，过关奖励加倍',hp:1.25,bonus:2},{n:'精工炮台',d:'副炮台伤害 +20%，放置贵 30%',tur:1.2,cost:1.3},
  {n:'厚墙薄饷',d:'城墙 +60，过关奖励减半',wall:60,bonus:.5},{n:'速射演习',d:'所有炮台射速 +15%，伤害 -10%',rate:1.15,hero:.9,tur:.9}];
-const EVS=[{n:'电磁干扰',d:'所有炮台射速 -25%',rate:.75},{n:'金融危机',d:'击倒敌人的金币 -40%',coin:.6},{n:'敌军狂热',d:'敌人速度 +25%',spd:1.25},
+const EVS0=[{n:'电磁干扰',d:'所有炮台射速 -25%',rate:.75},{n:'金融危机',d:'击倒敌人的金币 -40%',coin:.6},{n:'敌军狂热',d:'敌人速度 +25%',spd:1.25},
  {n:'浓雾',d:'所有炮台射程 -25%',rng:.75},{n:'装甲增援',d:'敌人生命 +30%',hp:1.3},{n:'主炮过热',d:'主炮伤害 -35%',hero:.65},{n:'物价飞涨',d:'放置副炮台和修墙贵 60%',cost:1.6},{n:'弹药受潮',d:'副炮台伤害 -25%',tur:.75}];
-const mv=k=>(G.mod[k]||1)*(G.ev&&G.ev[k]||1);
-const hpScale=w=>1.3**(w-1);
+const evPool=()=>EVS0.filter(e=>!MO.noT||!(e.cost||e.tur));const mv=k=>(G.mod[k]||1)*(G.ev&&G.ev[k]||1);
+const hpScale=w=>1.27**(w-1)*(1+.05*Math.min(w-1,9));
 function genWave(w){const q=[],pool=['norm'];if(w>=2)pool.push('fast');if(w>=3)pool.push('fly','gun');if(w>=4)pool.push('tank');if(w>=6)pool.push('cat');if(w>=7)pool.push('split');
- let b=(8+8*w+.62*w*w)*(MO.bud||1)*(w%5===0?.7:1),cats=0,guns=0;while(b>0){let t=pool[Math.random()*pool.length|0];if(t==='cat'&&++cats>1+w/5)t='norm';if(t==='gun'&&++guns>1+w/2.5)t='fast';q.push(t);b-=COST[t]}
+ let b=(8+8*w+.62*w*w)*(w>=5?1.1:1)*(MO.bud||1)*(w%5===0?.7:1),cats=0,guns=0;while(b>0){let t=pool[Math.random()*pool.length|0];if(t==='cat'&&++cats>1+w/5)t='norm';if(t==='gun'&&++guns>1+w/2.5)t='fast';q.push(t);b-=COST[t]}
  if(MO.bossAll||w%5===0)for(let i=0;i<1+Math.floor(w/15);i++)q.splice(Math.floor(q.length*.4),0,'boss');return q}
 function prep(w){const lanes=w===1?[2]:w===2?[1,2,3]:w===3?[0,1,2,3]:[0,1,2,3,4],wt=lanes.map(()=>rnd(.4,1));if(w>=3){wt[Math.random()*5|0]*=1.9;if(w>=8)wt[Math.random()*5|0]*=2}const sum=wt.reduce((a,b)=>a+b,0);
  return genWave(w).map(t=>{let r=Math.random()*sum,i=0;while(i<wt.length-1&&(r-=wt[i])>0)i++;return{t,l:lanes[i]}})}
@@ -157,12 +157,12 @@ function buy(k){const l=M.lv[k]|0,c=mcost(l);if(!META[k]||l>=MMAX||M.chips<c)ret
 let G;const loadBest=()=>{try{return+localStorage.getItem('turret-evo-best'+sfx())||0}catch(e){return 0}};
 function mkTurret(l,c,form){const t={l,c,x:slotX(c),y:laneY(l),form,aim:0,cd:rnd(0,.3),bi:0,recoil:0,sumT:1,miniT:0,spent:0,flash:0};t.max=thp(t);t.hp=t.max;return t}
 const thp=t=>(70+40*TIER(t.form))*(1+.2*G.st.wall)*(FORMS[t.form].summon?1.3:1);
-function reset(){const sp=G?G.speed:1,mod=MANUAL&&!window.__mods?{n:'标准',d:''}:MODS[Math.random()*MODS.length|0];if(G&&G.score>G.best)try{localStorage.setItem('turret-evo-best'+sfx(),G.score)}catch(e){}G={t:0,wave:0,waveT:0,gap:2.5,queue:[],qt:0,foes:[],shots:[],eshots:[],units:[],fx:[],txt:[],ts:[],wallHp:100+15*ml('wall'),wallMax:100+15*ml('wall'),lv:1,xp:0,score:0,kills:0,bossK:0,coin:(MO.coin||100)+20*ml('coin'),st:{dmg:0,rate:0,bspd:0,pierce:0,wall:0,regen:0},shake:0,phase:'play',pending:0,banner:0,paused:false,hint:9,speed:sp,best:loadBest(),cur:{l:2,c:1},sel:null,built:0,log:[],mod,perfect:0,repairs:0,ev:null,evNext:null,evEnd:0,evFlash:0};G.wallHp=G.wallMax+=mod.wall||0;G.wallAt=G.wallHp;if(mod.d)G.log.push('本局变数：'+mod.n+'（'+mod.d+'）');
+function reset(){const sp=G?G.speed:1,pool=MODS.filter(m=>!MO.noT||!(m.cost||m.tur)),mod=MANUAL&&!window.__mods?{n:'标准',d:''}:pool[Math.random()*pool.length|0];if(G&&G.score>G.best)try{localStorage.setItem('turret-evo-best'+sfx(),G.score)}catch(e){}G={t:0,wave:0,waveT:0,gap:2.5,queue:[],qt:0,foes:[],shots:[],eshots:[],units:[],fx:[],txt:[],ts:[],wallHp:100+15*ml('wall'),wallMax:100+15*ml('wall'),lv:1,xp:0,score:0,kills:0,bossK:0,coin:(MO.coin||100)+20*ml('coin'),st:{dmg:0,rate:0,bspd:0,pierce:0,wall:0,regen:0},shake:0,phase:'play',pending:0,banner:0,paused:false,hint:9,speed:sp,best:loadBest(),cur:{l:2,c:1},sel:null,built:0,log:[],mod,perfect:0,repairs:0,ev:null,evNext:null,evEnd:0,evFlash:0};G.wallHp=G.wallMax+=mod.wall||0;G.wallAt=G.wallHp;if(mod.d)G.log.push('本局变数：'+mod.n+'（'+mod.d+'）');
  G.built=0;G.next=prep(1);G.hero={hero:1,l:-9,c:-9,x:HX,y:H/2,form:'base',aim:0,cd:0,bi:0,recoil:0,sumT:1,miniT:0,flash:0,hp:100*(MO.hhp||1)*(1+.15*ml('hp')),max:100*(MO.hhp||1)*(1+.15*ml('hp')),dead:0,hurt:0};$('menu').classList.remove('on');G.k={};G.mx=null;G.moveTo=null;G.touch=!MANUAL&&window.matchMedia&&matchMedia('(pointer:coarse)').matches?1:0;$('pick').classList.remove('on');$('over').classList.remove('on');ui();panel()}
-const need=l=>Math.round((14+13*l)*(MO.xp||1)),baseCost=()=>Math.round((25+4*G.ts.length)*mv('cost'));
+const need=l=>Math.round((14+17*l)*(MO.xp||1)),baseCost=()=>Math.round((25+4*G.ts.length)*mv('cost'));
 const at=(l,c)=>G.ts.find(t=>t.l===l&&t.c===c);
-const cur=t=>{const f=FORMS[t.form],s=G.st;return{f,dmg:13*f.dm*(t.hero?[.8,.9,1.2,1.75].map(v=>v*(MO.hero||1)*(1+.06*ml('hero'))):[1,1.7,3,5.4])[TIER(t.form)]*1.2**s.dmg*mv(t.hero?'hero':'tur'),rate:1.9*f.rm*1.12**s.rate*mv('rate'),spd:430*F*f.sm*1.1**s.bspd,range:Math.max(W*.5*f.range,95)*1.07**s.bspd*mv('rng'),pierce:(f.pierce||0)+s.pierce,lanes:f.homing?9:f.pellets||f.flame||f.splash?1:0}};
-function mkFoe(type,w,x,l){w=Math.round(w*(MO.ramp||1));const b=ET[type],sc=hpScale(w);l=l==null?Math.random()*LN|0:l;return{type,l,hp:b.hp*sc*mv('hp'),max:b.hp*sc*mv('hp'),atk:b.atk*1.1**(w-1),spd:b.spd*F*rnd(.9,1.1)*(MO.spd||1)*mv('spd'),size:b.size,armor:(b.armor||0)*1.07**(w-1),fly:b.fly,x:x||W+rnd(20,60),y:laneY(l)+rnd(-6,6),t:rnd(0,1),bob:rnd(0,6),flash:0,burn:0,slow:0,sp:5,xp:b.xp,sh:rnd(1,2.5),aim:Math.PI}}
+const cur=t=>{const f=FORMS[t.form],s=G.st;return{f,dmg:13*f.dm*(t.hero?[.8,.9,1.2,1.75].map(v=>v*(MO.hero||1)*(1+.06*ml('hero'))):[1,1.7,3,5.4])[TIER(t.form)]*1.2**s.dmg*mv(t.hero?'hero':'tur')*(f.pellets?.85:1),rate:1.9*f.rm*1.12**s.rate*mv('rate'),spd:430*F*f.sm*1.1**s.bspd,range:Math.max(W*.5*f.range,95)*1.07**s.bspd*mv('rng'),pierce:(f.pierce||0)+s.pierce,lanes:f.homing?9:f.pellets||f.flame||f.splash?1:0}};
+function mkFoe(type,w,x,l){w=Math.round(w*(MO.ramp||1));const b=ET[type],sc=hpScale(w);l=l==null?Math.random()*LN|0:l;return{type,l,hp:b.hp*sc*mv('hp')*(type==='boss'&&MO.bhp||1),max:b.hp*sc*mv('hp')*(type==='boss'&&MO.bhp||1),atk:b.atk*1.1**(w-1),spd:b.spd*F*rnd(.9,1.1)*(MO.spd||1)*mv('spd'),size:b.size,armor:(b.armor||0)*1.07**(w-1),fly:b.fly,x:x||W+rnd(20,60),y:laneY(l)+rnd(-6,6),t:rnd(0,1),bob:rnd(0,6),flash:0,burn:0,slow:0,sp:5,xp:b.xp,sh:rnd(1,2.5),aim:Math.PI}}
 function float(x,y,s,c,big){if(G.txt.length<40)G.txt.push({x,y,s,c,t:.7,big})}
 function hit(e,d,crit){if(e.dead)return;d=Math.max(d*.4,d-e.armor);e.hp-=d;e.flash=.08;
  if(crit||d>=25||Math.random()<.15)float(e.x+rnd(-8,8),e.y-e.size-4,Math.round(d),crit?'#ffd75e':'#fff',crit);
@@ -188,11 +188,11 @@ function heroAim(h){if(G.mx!=null&&!G.bot){h.aim=Math.atan2(G.my-h.y,G.mx-h.x);r
 function update(dt){
  if(G.phase!=='play'||G.paused)return;G.t+=dt;if(G.hint>0)G.hint-=dt;
  if(G.pending>0)return offer();
- if(MO.noT&&G.coin>=50&&G.wallHp<G.wallMax){G.coin-=50;G.wallHp=Math.min(G.wallMax,G.wallHp+8);float(WALLX+30,H/2,'修墙 +8','#7be08f')}
+ 
  if(!G.queue.length&&(G.foes.length===0||G.waveT>26)){if(MO.win&&G.wave>=MO.win){if(G.foes.length===0){G.score+=Math.round(G.wallHp*6);end(1);return}G.gap=9}G.gap-=dt;if(G.gap<=0){if(G.wave>0){let bonus=Math.round((12+2*G.wave)*mv('bonus'));const perf=G.wallHp>=G.wallAt;if(perf)bonus+=3+Math.round(G.wave*.3);G.coin+=bonus;float(W/2,H*.3,(perf?'完美防守 +':'过关奖励 +')+bonus,perf?'#7be08f':'#ffd75e',1);if(perf)G.perfect++}G.wallAt=G.wallHp;G.wave++;{const s0=MO.evAt||8,gapW=MO.evGap||4,isEv=w=>w>=s0&&(w-s0)%gapW===0;
   if(G.ev&&G.wave>G.evEnd){const r=15+2*G.wave;G.coin+=r;G.log.push('突发事件「'+G.ev.n+'」结束，熬过奖励 +'+r+' 金币');float(W/2,H*.42,'熬过「'+G.ev.n+'」 +'+r,'#7be08f',1);G.ev=null}
   if(isEv(G.wave)&&G.evNext){G.ev=G.evNext;G.evNext=null;G.evEnd=G.wave+1;G.evFlash=1;G.log.push('突发事件：'+G.ev.n+'（'+G.ev.d+'），持续两波');SFX.lose()}
-  if(isEv(G.wave+1)){G.evNext=EVS[Math.random()*EVS.length|0];G.log.push('预警：下一波起有突发事件「'+G.evNext.n+'」（'+G.evNext.d+'）')}}G.queue=G.next;G.next=prep(G.wave+1);{const cn={};G.queue.forEach(q=>cn[ET[q.t].n]=(cn[ET[q.t].n]||0)+1);G.log.push(`第 ${G.wave} 波开始：`+Object.entries(cn).map(([n,c])=>n+'×'+c).join(' '))}G.waveT=0;G.gap=MO.gap||4;G.banner=G.wave===1?3.2:1.6;G.qt=.2;SFX.wave();ui();panel()}}
+  if(isEv(G.wave+1)){{const ep=evPool();G.evNext=ep[Math.random()*ep.length|0]};G.log.push('预警：下一波起有突发事件「'+G.evNext.n+'」（'+G.evNext.d+'）')}}G.queue=G.next;G.next=MO.win&&G.wave>=MO.win?[]:prep(G.wave+1);{const cn={};G.queue.forEach(q=>cn[ET[q.t].n]=(cn[ET[q.t].n]||0)+1);G.log.push(`第 ${G.wave} 波开始：`+Object.entries(cn).map(([n,c])=>n+'×'+c).join(' '))}G.waveT=0;G.gap=MO.gap||4;G.banner=G.wave===1?3.2:1.6;G.qt=.2;SFX.wave();ui();panel()}}
  G.waveT+=dt;if(G.banner>0)G.banner-=dt;
  if(G.queue.length){G.qt-=dt;if(G.qt<=0){const q=G.queue.shift();G.foes.push(mkFoe(q.t,G.wave,0,q.l));G.qt=Math.max(.1,.55-G.wave*.02)}}
  // 炮台
@@ -254,7 +254,7 @@ const repCost=()=>Math.round((30+10*G.repairs)*(G.ev&&G.ev.cost||1));function re
 function sell(t){if(!t||G.ts.length<1||G.phase!=='play')return;G.coin+=Math.round((t.spent||20)*.5);G.ts=G.ts.filter(x=>x!==t);G.sel=null;SFX.pick();ui();panel()}
 function tapSlot(l,c){if(G.phase!=='play')return;G.cur={l,c};const t=at(l,c);if(t){G.sel=G.sel===t?null:t;SFX.pick();panel()}else place(l,c)}
 function panel(){const t=G.sel,P=$('panel');
- if(!t&&MO.noT){P.innerHTML=`<h3>${MO.n}</h3><p>${G.touch?'拖动画面移动主炮，主炮会自动瞄准。':'W、A、S、D 移动主炮，鼠标瞄准。'}这个模式不能放副炮台，金币每满 50 会自动修补城墙。</p>`;return}
+ if(!t&&MO.noT){P.innerHTML=`<h3>${MO.n}</h3><p>${G.touch?'拖动画面移动主炮，主炮会自动瞄准。':'W、A、S、D 移动主炮，鼠标瞄准。'}这个模式不能放副炮台，金币用来修补城墙。</p>${G.ev?`<p style="color:#ff8a80">突发事件「${G.ev.n}」：${G.ev.d}（剩 ${G.evEnd-G.wave+1} 波）</p>`:G.evNext?`<p style="color:#ffd75e">预警：下一波起「${G.evNext.n}」：${G.evNext.d}</p>`:''}${G.mod.d?`<p style="color:#9fd7ff">本局变数「${G.mod.n}」：${G.mod.d}</p>`:''}<button id="bRep" ${G.wallHp>=G.wallMax||G.coin<repCost()?'disabled':''}>修补城墙 +25（${repCost()} 金币）</button>`;return}
  if(!t){P.innerHTML=`<h3>布防</h3><p>${G.touch?'拖动画面移动主炮，主炮会自动瞄准。':'W、A、S、D 移动主炮，鼠标瞄准。'}点空的炮位放一座副炮台（现在要 <b style="color:#ffd75e">${baseCost()}</b> 金币），点已有的炮台可以进化。副炮台自动开火，一般只打自己那一行（散射、爆破、喷火类兼顾邻行）；右边的红色数字是下一波各行的敌人数目。</p>${G.ev?`<p style="color:#ff8a80">突发事件「${G.ev.n}」：${G.ev.d}（剩 ${G.evEnd-G.wave+1} 波）</p>`:G.evNext?`<p style="color:#ffd75e">预警：下一波起「${G.evNext.n}」：${G.evNext.d}</p>`:''}${G.mod.d?`<p style="color:#9fd7ff">本局变数「${G.mod.n}」：${G.mod.d}</p>`:''}<button id="bRep" ${G.wallHp>=G.wallMax||G.coin<repCost()?'disabled':''}>修补城墙 +25（${repCost()} 金币）</button>`;return}
  const ks=kids(t.form),f=FORMS[t.form];
  const cc=cur(t),shots=f.pellets||(f.alt||f.flame||f.homing||f.b.length>1&&(f.splash||f.trail||f.crit||f.summon)?1:f.b.length);P.innerHTML=`<h3>${f.n}　<small style="font-weight:400;color:#c5d3da">生命 ${Math.min(Math.ceil(t.hp),Math.round(t.max))}/${Math.round(t.max)}　每发伤害 ${Math.round(cc.dmg)}${shots>1?'×'+shots:''}　每秒 ${cc.rate.toFixed(1)} 次　射程 ${Math.round(cc.range/W*100)}% 场地　${cc.lanes>1?'可打任何一行':cc.lanes?'兼顾相邻两行':'只打本行'}</small></h3><div class="cards">`+ks.map((k,i)=>`<button class="card" data-k="${k}" ${G.coin<EVO[TIER(k)]?'disabled':''}><canvas width="132" height="88"></canvas><span><b>${FORMS[k].n}</b> <span class="k">${EVO[TIER(k)]} 金币</span><br><small>${FORMS[k].d}</small><br><small class="num">${statLine(k)}${nxt(k)}</small></span></button>`).join('')+(ks.length?'':'<p>已经进化到最终型号。</p>')+`<button id="bSell" ${G.ts.length<1?'disabled':''}>卖出 +${Math.round((t.spent||20)*.5)}</button></div>`;
@@ -273,9 +273,9 @@ const ks=Object.keys(STATS).filter(k=>G.st[k]<STATS[k].max).sort(()=>Math.random
 function pick(i){if(G.phase!=='pick')return;const c=G.cards[i];if(!c)return;if(c.evo){const h=G.hero;h.form=c.evo;h.max=(100+50*TIER(c.evo))*(MO.hhp||1)*(1+.15*ml('hp'));h.hp=h.max;h.bi=0;h.sumT=.5;G.log.push('主炮进化为'+c.n);G.shake=.25;G.fx.push({x:h.x,y:h.y,ring:90,t:.25});for(let i=0;i<26;i++)G.fx.push({x:h.x,y:h.y,vx:rnd(-220,220),vy:rnd(-260,80),t:rnd(.4,.8),c:'#ffd75e',r:rnd(2,5)});float(h.x,h.y-34,c.n,'#ffd75e',1)}else G.st[c.stat]++;
  if(c.stat==='wall'){G.wallMax+=30;G.wallHp=Math.min(G.wallMax,G.wallHp+30);for(const t of G.ts){const r=t.hp/t.max;t.max=thp(t);t.hp=t.max*r}}
  SFX.pick();$('pick').classList.remove('on');G.phase='play';ui();panel();if(!MANUAL)cv.focus({preventScroll:true})}
-function end(win){G.phase='over';if(win)SFX.evo();else SFX.lose();const best=Math.max(G.best,G.score),isNew=G.score>G.best;try{localStorage.setItem('turret-evo-best'+sfx(),best)}catch(e){}G.best=best;
+function end(win){G.phase='over';G.sel=null;G.next=[];if(win)SFX.evo();else SFX.lose();const best=Math.max(G.best,G.score),isNew=G.score>G.best;try{localStorage.setItem('turret-evo-best'+sfx(),best)}catch(e){}G.best=best;
  const cnt={};for(const t of G.ts)cnt[FORMS[t.form].n]=(cnt[FORMS[t.form].n]||0)+1;const army=Object.entries(cnt).map(([n,c])=>`${n}×${c}`).join('、')||'没有';
- $('overT').textContent=win?`守住了：${MO.win} 波全数击退`:`城墙失守：撑到第 ${G.wave} 波`;$('overM').textContent=MO.n;
+ $('overT').textContent=win?`守住了：${MO.win} 波全数击退`:`城墙失守：撑到第 ${G.wave} 波`;$('overM').textContent=MO.n+'　击倒 '+G.kills+'　完美防守 '+G.perfect+' 波'+(win?'　城墙奖励 +'+Math.round(G.wallHp*6):'');
  $('overP').textContent=`分数 ${G.score}${isNew?'，刷新了最佳成绩':`，最佳 ${best}`}。击倒 ${G.kills} 个敌人，共建造 ${G.built} 座炮台，用时 ${Math.floor(G.t/60)} 分 ${Math.floor(G.t%60)} 秒。主炮型号：${FORMS[G.hero.form].n}。副炮台：${army}。`;
  let top=[];try{top=JSON.parse(localStorage.getItem('turret-evo-top2'+sfx())||'[]')}catch(e){}const me={s:G.score,w:G.wave,id:Date.now()};top.push(me);top.sort((a,b)=>b.s-a.s);top=top.slice(0,5);try{localStorage.setItem('turret-evo-top2'+sfx(),JSON.stringify(top))}catch(e){}
  $('top').innerHTML=top.map(r=>`<li${r.id===me.id?' class="me"':''}>${r.s} 分，第 ${r.w} 波</li>`).join('');
@@ -340,7 +340,7 @@ function render(){const g=cx;g.save();if(G.shake>0&&!RM)g.translate(rnd(-4,4)*G.
  if(G.evFlash>0){G.evFlash-=.012;g.fillStyle=`rgba(255,60,50,${Math.max(0,G.evFlash)*.28})`;g.fillRect(0,0,W,H)}
  if(G.ev||G.evNext){const e=G.ev||G.evNext;g.font='700 12px "Noto Sans SC",sans-serif';g.textAlign='center';const tx=G.ev?'突发：'+e.n+'（'+e.d+'）剩 '+(G.evEnd-G.wave+1)+' 波':'预警：下一波「'+e.n+'」'+e.d,tw=g.measureText(tx).width+16;g.fillStyle=G.ev?'#7a1f1fdd':'#5a4a12dd';g.beginPath();g.roundRect(W/2+20-tw/2,14,tw,20,6);g.fill();g.fillStyle=G.ev?'#ffd0cc':'#ffe9a8';g.fillText(tx,W/2+20,28)}
  if(G.banner>0){g.globalAlpha=Math.min(1,G.banner*2);g.font='900 30px "Noto Sans SC",sans-serif';g.fillStyle='#ffd75e';g.fillText(`第 ${G.wave} 波`+(MO.bossAll||G.wave%5===0?'：霸主来袭':''),W/2+30,H*.2);if(G.ev&&G.evEnd===G.wave+1){g.font='900 20px "Noto Sans SC",sans-serif';g.fillStyle='#ff6b5e';g.fillText('突发事件：'+G.ev.n+'　'+G.ev.d,W/2+30,H*.2+52)}if(G.wave===1&&G.mod.d){g.font='700 15px "Noto Sans SC",sans-serif';g.fillStyle='#9fd7ff';g.fillText('本局变数：'+G.mod.n+'　'+G.mod.d,W/2+30,H*.2+50)}if((G.wave-1)%(MO.every||5)===0){g.font='700 16px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText('场景：'+TH.n,W/2+30,H*.2+26)}g.globalAlpha=1}
- if(G.hint>0&&G.wave<=1){g.globalAlpha=Math.min(1,G.hint);g.font='700 15px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText(G.touch?'拖动画面移动主炮，点空格放副炮台':'WASD 移动主炮，鼠标瞄准；点空格放副炮台',W/2+30,H-12);g.globalAlpha=1}
+ if(G.hint>0&&G.wave<=1){g.globalAlpha=Math.min(1,G.hint);g.font='700 15px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText(MO.noT?(G.touch?'拖动画面移动主炮，主炮自动瞄准':'WASD 移动主炮，鼠标瞄准'):G.touch?'拖动画面移动主炮，点空格放副炮台':'WASD 移动主炮，鼠标瞄准；点空格放副炮台',W/2+30,H-12);g.globalAlpha=1}
  if(G.paused){g.fillStyle='#0b161dbb';g.fillRect(0,0,W,H);g.font='900 30px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText('已暂停',W/2,H/2)}
  g.restore()}
 // 输入
@@ -368,7 +368,7 @@ $('cards').onclick=e=>{const b=e.target.closest('.card');if(b)pick(+b.dataset.i)
 function showMenu(){G.phase='menu';$('over').classList.remove('on');$('pick').classList.remove('on');const cur=MODE;
  $('modes').innerHTML=Object.keys(MODES).map((k,i)=>{MODE=k;const b=loadBest();return`<button class="card" data-mode="${k}"><b>${i+1}. ${MODES[k].n}</b><br><small>${MODES[k].d}</small><i>${b?'最佳 '+b+' 分':'未玩过'}</i></button>`}).join('');MODE=cur;
  $('menu').classList.add('on');const f=$('modes').querySelector('button');if(f&&!MANUAL)f.focus({preventScroll:true})}
-function setMode(k){if(!MODES[k])return false;MODE=k;MO=MODES[k];reset();if(!MANUAL)cv.focus({preventScroll:true});return true}
+function setMode(k){if(!MODES[k])return false;if(G&&G.score>G.best){try{localStorage.setItem('turret-evo-best'+sfx(),G.score)}catch(e){}}if(G)G.score=0;MODE=k;MO=MODES[k];reset();if(!MANUAL)cv.focus({preventScroll:true});return true}
 $('modes').onclick=e=>{const b=e.target.closest('.card');if(b){unlock();setMode(b.dataset.mode)}};$('bMode').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.phase==='play'&&!G.paused)togglePause()});
 let last=0,uiT=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!MANUAL){for(let i=0;i<G.speed;i++)update(dt);uiT+=dt;if(uiT>.15){uiT=0;if(G.phase==='play')ui()}}render();requestAnimationFrame(frame)}
@@ -386,7 +386,7 @@ function state(){const lines=[`阶段:${{play:'进行中',pick:'升级选择',ov
  if(G.log.length)lines.push('最近事件: '+G.log.splice(0).join('；'));return lines.join('\n')}
 function cmd(c,...a){let msg='';
  if(c==='place')msg=at(+a[0],+a[1])?'这一格已经有炮台':place(+a[0],+a[1])?'已放置单管炮':'放不了（金币不足或位置无效）';
- else if(c==='evolve'){const t=at(+a[0],+a[1]),k=t&&kids(t.form)[+a[2]||0];msg=!t?'这一格没有炮台':!k?'这座炮台没有这个进化选项':evolve(t,k)?`已进化为${FORMS[k].n}`:'金币不足'}
+ else if(c==='evolve'){const t=at(+a[0],+a[1]),k=t&&kids(t.form)[+a[2]||0];msg=!t?'这一格没有炮台':!k?'这座炮台没有这个进化选项':G.phase==='pick'?'请先用 pick 选择升级，再进化':evolve(t,k)?`已进化为${FORMS[k].n}`:'金币不足'}
  else if(c==='sell'){const t=at(+a[0],+a[1]);if(t){sell(t);msg='已卖出'}else msg='卖不了'}
  else if(c==='pick'){pick(+a[0]||0)}
  else if(c==='wait'){const s=Math.min(15,+a[0]||1);for(let i=0;i<s*30&&G.phase==='play';i++)update(1/30)}
