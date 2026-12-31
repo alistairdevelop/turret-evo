@@ -313,3 +313,4 @@ EXTRA={
 "星环炮":"Star Ring",
 "收割者":"Reaper",
 }
+EXTRA["中立炮台出现：点它挑战，有奖励"]="Neutral turret: tap it to fight for a reward"
