@@ -24,6 +24,7 @@ button[aria-pressed="true"]{background:#ffd75e;color:#10202b;border-color:#ffd75
 .bar{position:relative;height:18px;background:#0b161d;border-radius:9px;overflow:hidden;font:700 12px/18px "Noto Sans SC",sans-serif;text-align:center}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:9px}.bar span{position:relative}
 #wallB i{background:#3fae6b}#xpB i{background:#3d8fd6}
+#bSkill{position:absolute;right:8px;bottom:8px;z-index:3;width:68px;height:68px;min-height:0;padding:0;border-radius:50%;background:#1f6f9acc;border:2px solid #7fd8ff;color:#fff;font-weight:900;font-size:14px;line-height:1.15}#bSkill:disabled{background:#1c2a33cc;border-color:#4a5a66;color:#9fb3c0}
 #stage{position:relative;border-radius:12px;overflow:hidden;background:#16303d;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 canvas#cv{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
 #pick,#over,#menu,#codex{position:absolute;inset:0;background:#0b161dd9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center}
@@ -39,7 +40,7 @@ canvas#cv{display:block;width:100%;height:auto;cursor:crosshair;touch-action:non
 #over{overflow-y:auto;justify-content:safe center}#over p{margin:0;max-width:44ch}#shop{width:100%}#shop .chips{max-width:none;color:#ffd75e}#shop .chips small{color:#c5d3da}#shop .card{min-height:56px;padding:6px 10px;flex:1 1 150px}#top{margin:0;padding:0 0 0 1.4em;text-align:left;font-size:13px;color:#c5d3da}#top .me{color:#ffd75e;font-weight:700}
 #stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#c5d3da;margin-top:8px}#stats b{color:#eef3f6}
 details{margin-top:12px;font-size:14px;color:#c5d3da}summary{cursor:pointer;font-weight:700;color:#eef3f6}li{margin:3px 0}
-@media(max-width:520px){main{padding:8px 8px 24px}header{margin-bottom:6px}h1{font-size:18px}button{min-height:36px;padding:0 10px;font-size:13px}.hud{grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;margin-bottom:4px}.hud div{padding:3px 6px}.hud b{font-size:15px}.bars{gap:3px;margin-bottom:4px}.bar{height:16px;line-height:16px;font-size:11px}.card{flex-basis:100%;max-width:none}#panel{margin-top:6px;padding:8px;min-height:0}#panel h3{font-size:14px;margin-bottom:4px}#panel h3 small{display:block;font-size:11px}#panel p{font-size:12px}#panel .cards{gap:6px}#panel .card{flex:1 1 44%;min-height:0;padding:6px;gap:6px}#panel .card canvas{width:42px;height:28px}#panel .card b{font-size:13px}#panel .card small{font-size:11px}#panel .card small:not(.num),#panel .card br:first-of-type{display:none}#panel .card .num{display:block}#bSell{flex:1 1 100%;min-height:30px}}
+@media(max-width:520px){#bSkill{width:56px;height:56px;font-size:12px;right:6px;bottom:6px}main{padding:8px 8px 24px}header{margin-bottom:6px}h1{font-size:18px}button{min-height:36px;padding:0 10px;font-size:13px}.hud{grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;margin-bottom:4px}.hud div{padding:3px 6px}.hud b{font-size:15px}.bars{gap:3px;margin-bottom:4px}.bar{height:16px;line-height:16px;font-size:11px}.card{flex-basis:100%;max-width:none}#panel{margin-top:6px;padding:8px;min-height:0}#panel h3{font-size:14px;margin-bottom:4px}#panel h3 small{display:block;font-size:11px}#panel p{font-size:12px}#panel .cards{gap:6px}#panel .card{flex:1 1 44%;min-height:0;padding:6px;gap:6px}#panel .card canvas{width:42px;height:28px}#panel .card b{font-size:13px}#panel .card small{font-size:11px}#panel .card small:not(.num),#panel .card br:first-of-type{display:none}#panel .card .num{display:block}#bSell{flex:1 1 100%;min-height:30px}}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@ details{margin-top:12px;font-size:14px;color:#c5d3da}summary{cursor:pointer;font
 <div class="hud"><div>波数<b id="sWave">1</b></div><div>金币<b id="sCoin">0</b></div><div>分数<b id="sScore">0</b></div><div>最佳<b id="sBest">0</b></div></div>
 <div class="bars"><div class="bar" id="wallB"><i></i><span></span></div><div class="bar" id="xpB"><i></i><span></span></div></div>
 <p id="boot" style="background:#5a2d2d;border-radius:8px;padding:10px;margin:0 0 8px;font-size:14px">游戏未能启动。如果你是在聊天软件内直接预览这个文件，请改用 Chrome 或 Safari 等浏览器打开。<span id="bootErr"></span></p>
-<div id="stage"><canvas id="cv" tabindex="0" aria-label="战场：W、A、S、D 移动主炮，鼠标瞄准；方向键移动格子，Enter 放置或选取副炮台"></canvas>
+<div id="stage"><button id="bSkill" aria-label="冲击波">冲击波</button><canvas id="cv" tabindex="0" aria-label="战场：W、A、S、D 移动主炮，鼠标瞄准；方向键移动格子，Enter 放置或选取副炮台"></canvas>
 <div id="pick" role="dialog" aria-label="升级选择"><h2 id="pickT"></h2><div class="cards" id="cards"></div><small>也可以按数字键选择</small></div>
 <div id="menu" role="dialog" aria-label="选择模式"><h2>选择模式</h2><div class="cards" id="modes"></div><button id="bCodex" style="margin-top:8px">型号图鉴</button><small>也可以按数字键选择</small></div>
 <div id="codex" role="dialog" aria-label="型号图鉴"><h2 id="cxT">型号图鉴</h2><p style="margin:0 0 8px;font-size:13px">进化出新的型号就会登记，每个新型号奖励 1 芯片。</p><div id="cxG"></div><button id="bCxX" style="margin-top:10px">返回</button></div>
@@ -64,7 +65,7 @@ details{margin-top:12px;font-size:14px;color:#c5d3da}summary{cursor:pointer;font
 <li>打倒敌人也会累积经验，升级时三选一，强化全体炮台。</li>
 <li>铁甲有护甲，单发伤害高的炮才打得痛。重炮手会在远处砸你的炮台，射程短的炮打不到它。刀兵打不到飞镖。八角形的分裂体被击倒后会分成两个三角。</li><li>图例：副炮台下方的黄点代表进化阶数，右上角的黄色三角代表金币足够进化；选中副炮台时的虚线框是它的射击范围。</li><li>射手会向主炮开火，霸主会定时放出一圈子弹。红色子弹可以走位闪避，也会打伤挡路的副炮台。</li>
 <li>键盘：W、A、S、D 移动主炮；方向键移动格子，Enter 放置或选取副炮台，数字键选择进化，X 卖出，P 暂停。「静音」会同时关掉音效和背景音乐。</li><li>来不及的话可以先按暂停：暂停期间仍然可以放置、进化和卖出副炮台。
-<li>共有四个模式：经典防线（无尽）、闪电十波（守住十波即胜）、孤胆主炮（只靠主炮）、霸主连战（每波都有霸主）。各模式分开记录最佳成绩。场景每隔几波会转换一次，每个场景有自己的特色（深海令移动变慢、黄昏金币较多、森林城墙自动回复、熔岩灼烧敌人但敌人较快、霓虹令炮台和敌人都加快），敌人的颜色也会随场景换成同一色系，种类靠形状分辨。</li><li>每局开始会随机抽一个「本局变数」，令每局的打法略有不同。整波城墙没有受损会得到「完美防守」额外金币；金币有余可以在下方面板修补城墙，每修一次会贵一些。</li><li>霸主会放出一圈子弹、召唤小怪、转移到防守较弱的行，并定时放出震荡波（紫色虚线圈是预警）：范围内的副炮台会瘫痪 3 秒，主炮也会受伤。霸主生命低于一半会暴怒，攻击和移动都更快。击破霸主有大量金币。</li><li>到了中期会出现「突发事件」：提前一波预警，持续两波，期间会有不利效果（例如炮台射速下降、敌人加速、金币减少）。熬过去会得到额外金币。</li><li>模式选单里有「型号图鉴」，记录你进化出过的型号；每发现一个新型号奖励 1 芯片。</li><li>每局结束会按成绩获得芯片，可在结算画面购买永久强化，下一局生效。</li><li>敌人撞上城墙会扣城墙生命然后消失；霸主则会留下来不停砸墙。城墙生命归零就结束，看你能撑到第几波。</li>
+<li>共有四个模式：经典防线（无尽）、闪电十波（守住十波即胜）、孤胆主炮（只靠主炮）、霸主连战（每波都有霸主）。各模式分开记录最佳成绩。场景每隔几波会转换一次，每个场景有自己的特色（深海令移动变慢、黄昏金币较多、森林城墙自动回复、熔岩灼烧敌人但敌人较快、霓虹令炮台和敌人都加快），敌人的颜色也会随场景换成同一色系，种类靠形状分辨。</li><li>每局开始会随机抽一个「本局变数」，令每局的打法略有不同。整波城墙没有受损会得到「完美防守」额外金币；金币有余可以在下方面板修补城墙，每修一次会贵一些。</li><li>霸主会放出一圈子弹、召唤小怪、转移到防守较弱的行，并定时放出震荡波（紫色虚线圈是预警）：范围内的副炮台会瘫痪 3 秒，主炮也会受伤。霸主生命低于一半会暴怒，攻击和移动都更快。击破霸主有大量金币。</li><li>主炮有主动技能「冲击波」：按空格键或画面右下角的圆形按钮，会震退并减速附近的敌人、造成伤害、清除范围内的敌方子弹；每 16 秒可用一次。</li><li>到了中期会出现「突发事件」：提前一波预警，持续两波，期间会有不利效果（例如炮台射速下降、敌人加速、金币减少）。熬过去会得到额外金币。</li><li>模式选单里有「型号图鉴」，记录你进化出过的型号；每发现一个新型号奖励 1 芯片。</li><li>每局结束会按成绩获得芯片，可在结算画面购买永久强化，下一局生效。</li><li>敌人撞上城墙会扣城墙生命然后消失；霸主则会留下来不停砸墙。城墙生命归零就结束，看你能撑到第几波。</li>
 </ul></details>
 </main>
 <script>
@@ -161,7 +162,7 @@ let G;const loadBest=()=>{try{return+localStorage.getItem('turret-evo-best'+sfx(
 function mkTurret(l,c,form){const t={l,c,x:slotX(c),y:laneY(l),form,aim:0,cd:rnd(0,.3),bi:0,recoil:0,sumT:1,miniT:0,spent:0,flash:0};t.max=thp(t);t.hp=t.max;return t}
 const thp=t=>(70+40*TIER(t.form))*(1+.2*G.st.wall)*(FORMS[t.form].summon?1.3:1);
 function reset(){const sp=G?G.speed:1,pool=MODS.filter(m=>!MO.noT||!(m.cost||m.tur)),mod=MANUAL&&!window.__mods?{n:'标准',d:''}:pool[Math.random()*pool.length|0];if(G&&G.score>G.best)try{localStorage.setItem('turret-evo-best'+sfx(),G.score)}catch(e){}G={t:0,wave:0,waveT:0,gap:2.5,queue:[],qt:0,foes:[],shots:[],eshots:[],units:[],fx:[],txt:[],ts:[],wallHp:100+15*ml('wall'),wallMax:100+15*ml('wall'),lv:1,xp:0,score:0,kills:0,bossK:0,coin:(MO.coin||100)+20*ml('coin'),st:{dmg:0,rate:0,bspd:0,pierce:0,wall:0,regen:0},shake:0,phase:'play',pending:0,banner:0,paused:false,hint:9,speed:sp,best:loadBest(),cur:{l:2,c:1},sel:null,built:0,log:[],mod,perfect:0,repairs:0,ev:null,evNext:null,evEnd:0,evFlash:0};G.wallHp=G.wallMax+=mod.wall||0;G.wallAt=G.wallHp;if(mod.d)G.log.push('本局变数：'+mod.n+'（'+mod.d+'）');
- G.built=0;G.next=prep(1);G.hero={hero:1,l:-9,c:-9,x:HX,y:H/2,form:'base',aim:0,cd:0,bi:0,recoil:0,sumT:1,miniT:0,flash:0,hp:100*(MO.hhp||1)*(1+.15*ml('hp')),max:100*(MO.hhp||1)*(1+.15*ml('hp')),dead:0,hurt:0};$('menu').classList.remove('on');G.k={};G.mx=null;G.moveTo=null;G.touch=!MANUAL&&window.matchMedia&&matchMedia('(pointer:coarse)').matches?1:0;$('pick').classList.remove('on');$('over').classList.remove('on');ui();panel()}
+ G.built=0;G.next=prep(1);G.hero={hero:1,l:-9,c:-9,x:HX,y:H/2,form:'base',aim:0,cd:0,bi:0,recoil:0,sumT:1,miniT:0,flash:0,hp:100*(MO.hhp||1)*(1+.15*ml('hp')),max:100*(MO.hhp||1)*(1+.15*ml('hp')),dead:0,hurt:0,sk:3};{let d=0;try{d=localStorage.getItem('turret-evo-tut')}catch(e){}G.tut=MANUAL||d||MO.noT?9:0}$('menu').classList.remove('on');G.k={};G.mx=null;G.moveTo=null;G.touch=!MANUAL&&window.matchMedia&&matchMedia('(pointer:coarse)').matches?1:0;$('pick').classList.remove('on');$('over').classList.remove('on');ui();panel()}
 const need=l=>Math.round((14+17*l)*(MO.xp||1)),baseCost=()=>Math.round((25+4*G.ts.length)*mv('cost'));
 const at=(l,c)=>G.ts.find(t=>t.l===l&&t.c===c);
 const cur=t=>{const f=FORMS[t.form],s=G.st;return{f,dmg:13*f.dm*(t.hero?[.8,.9,1.2,1.75].map(v=>v*(MO.hero||1)*(1+.06*ml('hero'))):[1,1.7,3,5.4])[TIER(t.form)]*1.2**s.dmg*mv(t.hero?'hero':'tur')*(!t.hero&&t.c===1?1.15:1)*(f.pellets?.85:1),rate:1.9*f.rm*1.12**s.rate*mv('rate'),spd:430*F*f.sm*1.1**s.bspd,range:Math.max(W*.5*f.range,95)*1.07**s.bspd*mv('rng'),pierce:(f.pierce||0)+s.pierce,lanes:f.homing?9:f.pellets||f.flame||f.splash?1:0}};
@@ -179,7 +180,13 @@ function fire(t,c){const f=c.f,bs=f.b;let list=f===FORMS.pack?bs:f.alt?[bs[t.bi+
  t.recoil=1;SFX.shot(f.splash||f.trail?.5:f.flame?1.6:1)}
 function splash(x,y,r,d,skip){for(const e of G.foes)if(e!==skip&&Math.hypot(e.x-x,e.y-y)<r+e.size)hit(e,d);G.fx.push({x,y,ring:r,t:.25});if(r>60)G.shake=Math.max(G.shake,.1);SFX.boom()}
 const nearest=(x,y,ok,maxd)=>{let b=null,bd=maxd||1e9;for(const e of G.foes){if(e.dead||(ok&&!ok(e)))continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;b=e}}return[b,bd]};
-function heroStep(dt){const h=G.hero;if(h.dead>0){h.dead-=dt;if(h.dead<=0){h.dead=0;h.hp=h.max;h.x=HX;h.y=H/2;float(h.x,h.y-24,'主炮归队','#7be08f',1)}return}
+const SKCD=16;function nova(){const h=G.hero;if(G.phase!=='play'||G.paused||h.dead>0||h.sk>0)return false;const R=150*F+45,d=cur(h).dmg*6;h.sk=SKCD;G.shake=.3;SFX.boom();
+ G.fx.push({x:h.x,y:h.y,vx:0,vy:0,t:.4,c:'#7fd8ff',r:R,ring:1});G.novaFx={x:h.x,y:h.y,t:.35,R};
+ for(const b of G.eshots)if(Math.hypot(b.x-h.x,b.y-h.y)<R)b.dead=1;let n=0;
+ for(const e of G.foes){if(e.dead||Math.hypot(e.x-h.x,e.y-h.y)>R+e.size)continue;n++;if(e.type!=='boss')e.x=Math.min(W+10,e.x+70*F+20);e.slow=2.5;hit(e,d)}
+ float(h.x,h.y-30,'冲击波！','#7fd8ff',1);G.log.push('主炮放出冲击波，波及 '+n+' 个敌人');if(G.tut===3){G.tut=9;try{localStorage.setItem('turret-evo-tut','1')}catch(e){}}return true}
+function heroStep(dt){const h=G.hero;if(h.sk>0)h.sk-=dt;if(G.bot&&h.sk<=0&&h.dead<=0&&G.foes.filter(e=>!e.dead&&Math.hypot(e.x-h.x,e.y-h.y)<150*F+45).length>=4)nova();
+ if(G.tut<9){if(G.tut===0&&Math.hypot(h.x-HX,h.y-H/2)>45)G.tut=1;if(G.tut===1&&G.ts.length)G.tut=2;if(G.tut===2&&G.ts.some(t=>TIER(t.form)>0))G.tut=3}if(h.dead>0){h.dead-=dt;if(h.dead<=0){h.dead=0;h.hp=h.max;h.x=HX;h.y=H/2;float(h.x,h.y-24,'主炮归队','#7be08f',1)}return}
  let vx=(G.k.d?1:0)-(G.k.a?1:0),vy=(G.k.s?1:0)-(G.k.w?1:0);
  if(G.bot){let e=null;for(const o of G.foes)if(!o.dead&&(!e||o.x<e.x))e=o;const tx=e?clamp(e.x-150*F,WALLX+50,W*.45):HX,ty=e?e.y:H/2;G.moveTo=Math.hypot(tx-h.x,ty-h.y)>8?{x:tx,y:ty}:null}
  if(!vx&&!vy&&G.moveTo){const dx=G.moveTo.x-h.x,dy=G.moveTo.y-h.y,d=Math.hypot(dx,dy);if(d>6){vx=dx/d;vy=dy/d}else G.moveTo=null}
@@ -304,7 +311,7 @@ function drawTurret(g,x,y,aim,form,recoil,z){const f=FORMS[form];g.save();g.tran
  f.b.forEach((b,i)=>{g.save();g.rotate(b[1]);const len=b[2]-(recoil?recoil*4:0),w=b[3];g.fillStyle=i&&!f.alt&&f.b.length===2?'#5d7a8a':'#8fa5b0';g.strokeStyle='#0b161d';g.lineWidth=2;
   if(f.pellets||f.flame||f.splash&&!f.alt||f.summon){g.beginPath();g.moveTo(8,b[0]-w*.3);g.lineTo(8+len,b[0]-w/2);g.lineTo(8+len,b[0]+w/2);g.lineTo(8,b[0]+w*.3);g.closePath();g.fill();g.stroke()}
   else{g.fillRect(8,b[0]-w/2,len,w);g.strokeRect(8,b[0]-w/2,len,w)}g.restore()});
- g.fillStyle=f.summon?'#c8312b':f.minis?'#3fae6b':'#3d8fd6';g.strokeStyle='#0b161d';g.lineWidth=2.5;g.beginPath();g.arc(0,0,14,0,7);g.fill();g.stroke();g.fillStyle='#ffffff55';g.beginPath();g.arc(-4,-4,5,0,7);g.fill();g.restore()}
+ g.fillStyle='#f4f7f9';g.strokeStyle='#0b161d';g.lineWidth=2.5;g.beginPath();g.arc(0,0,14,0,7);g.fill();g.stroke();g.fillStyle='#d5dde3';g.beginPath();g.arc(2.5,2.5,10,0,7);g.fill();g.fillStyle='#f4f7f9';g.beginPath();g.arc(-1.5,-1.5,10,0,7);g.fill();g.fillStyle=f.summon?'#e0564e':f.minis?'#3fae6b':'#7b8f9c';g.beginPath();g.arc(0,0,4.5,0,7);g.fill();g.strokeStyle='#0b161d';g.lineWidth=1.5;g.stroke();g.restore()}
 function pips(){const P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};return P}
 
 const PIPN={norm:3,fast:1,fly:2,tank:6,cat:4,boss:6};
@@ -355,7 +362,12 @@ function render(){const g=cx;g.save();if(G.shake>0&&!RM)g.translate(rnd(-4,4)*G.
   const bs=G.foes.filter(e=>e.type==='boss'&&!e.dead&&e.seen);if(bs.length){const hp=bs.reduce((a,e)=>a+e.hp,0),mx=bs.reduce((a,e)=>a+e.max,0),bw=Math.min(W*.5,300),bx=W/2+20-bw/2,by=H-22,rg=bs.some(e=>e.rage);g.fillStyle='#000a';g.beginPath();g.roundRect(bx-3,by-3,bw+6,16,6);g.fill();g.fillStyle=rg?'#ff5a4a':'#e05cc0';g.beginPath();g.roundRect(bx,by,Math.max(4,bw*hp/mx),10,4);g.fill();g.fillStyle='#fff';g.fillRect(bx+bw/2-1,by,2,10);g.font='700 11px "Noto Sans SC",sans-serif';g.fillStyle='#fff';g.fillText((rg?'霸主（暴怒）':'霸主')+(bs.length>1?' ×'+bs.length:''),W/2+20,by-6)}
   if(G.bossIn>0){G.bossIn-=.016;g.globalAlpha=Math.min(1,G.bossIn);g.fillStyle='rgba(224,92,192,.16)';g.fillRect(WALLX,12+LH*G.bossL,W,LH);g.font='900 22px "Noto Sans SC",sans-serif';g.fillStyle='#ffb8ef';g.fillText('霸主来袭！',W/2+30,laneY(G.bossL)+8);g.globalAlpha=1}}
  if(G.banner>0){g.globalAlpha=Math.min(1,G.banner*2);g.font='900 30px "Noto Sans SC",sans-serif';g.fillStyle='#ffd75e';g.fillText(`第 ${G.wave} 波`+(MO.bossAll||G.wave%5===0?'：霸主来袭':''),W/2+30,H*.2);if(G.ev&&G.evEnd===G.wave+1){g.font='900 20px "Noto Sans SC",sans-serif';g.fillStyle='#ff6b5e';g.fillText('突发事件：'+G.ev.n+'　'+G.ev.d,W/2+30,H*.2+52)}if(G.wave===1&&G.mod.d){g.font='700 15px "Noto Sans SC",sans-serif';g.fillStyle='#9fd7ff';g.fillText('本局变数：'+G.mod.n+'　'+G.mod.d,W/2+30,H*.2+50)}if((G.wave-1)%(MO.every||5)===0){g.font='700 16px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText('场景：'+TH.n+'　'+TH.fn+'：'+TH.fd,W/2+30,H*.2+26)}g.globalAlpha=1}
- if(G.hint>0&&G.wave<=1){g.globalAlpha=Math.min(1,G.hint);g.font='700 15px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText(MO.noT?(G.touch?'拖动画面移动主炮，主炮自动瞄准':'WASD 移动主炮，鼠标瞄准'):G.touch?'拖动画面移动主炮，点空格放副炮台':'WASD 移动主炮，鼠标瞄准；点空格放副炮台',W/2+30,H-12);g.globalAlpha=1}
+ {const h=G.hero,bs=$('bSkill'),rd=h.sk<=0&&h.dead<=0&&G.phase==='play';const tx=h.sk>0?Math.ceil(h.sk)+' 秒':'冲击波';if(bs.textContent!==tx)bs.textContent=tx;if(bs.disabled===rd)bs.disabled=!rd;
+  if(rd){g.strokeStyle=`rgba(127,216,255,${.35+.25*Math.sin(G.t*5)})`;g.lineWidth=2;g.beginPath();g.arc(h.x,h.y,24,0,7);g.stroke()}
+  if(G.novaFx&&G.novaFx.t>0){const n=G.novaFx;n.t-=.016;const k=1-n.t/.35;g.fillStyle=`rgba(127,216,255,${.25*(1-k)})`;g.beginPath();g.arc(n.x,n.y,n.R*k,0,7);g.fill()}
+  if(G.tut<9&&G.phase==='play'){const T=[G.touch?'① 按住画面拖动，移动主炮':'① 用 W、A、S、D 移动主炮','② 点一个虚线炮位，放一座副炮台','③ 点副炮台，金币足够就进化它',G.touch?'④ 危急时按右下角的按钮':'④ 敌人围上来时，按空格键放冲击波'][G.tut];g.font='900 16px "Noto Sans SC",sans-serif';g.textAlign='center';const tw=g.measureText(T).width+24;g.fillStyle='#0b161dd9';g.beginPath();const tc=NARROW?W/2-22:W/2+20;g.roundRect(tc-tw/2,H-40,tw,28,8);g.fill();g.fillStyle='#ffd75e';g.fillText(T,tc,H-21);
+   if(G.tut===1&&!RM){g.strokeStyle=`rgba(255,215,94,${.5+.4*Math.sin(G.t*6)})`;g.lineWidth=3;g.beginPath();g.roundRect(slotX(1)-25,laneY(2)-25,50,50,9);g.stroke()}}}
+ if(G.hint>0&&G.wave<=1&&G.tut>=9){g.globalAlpha=Math.min(1,G.hint);g.font='700 15px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText(MO.noT?(G.touch?'拖动画面移动主炮，主炮自动瞄准':'WASD 移动主炮，鼠标瞄准'):G.touch?'拖动画面移动主炮，点空格放副炮台':'WASD 移动主炮，鼠标瞄准；点空格放副炮台',W/2+30,H-12);g.globalAlpha=1}
  if(G.paused){g.fillStyle='#0b161dbb';g.fillRect(0,0,W,H);g.font='900 30px "Noto Sans SC",sans-serif';g.fillStyle='#eef3f6';g.fillText('已暂停',W/2,H/2)}
  g.restore()}
 // 输入
@@ -373,6 +385,7 @@ addEventListener('keydown',e=>{unlock();if(e.target.tagName==='BUTTON'&&(e.key==
  if($('codex').classList.contains('on')){if(e.key==='Escape')$('codex').classList.remove('on');return}
  if(G.phase==='menu'){const k=Object.keys(MODES)[+e.key-1];if(k)setMode(k);return}
  if(G.phase==='over'){return}
+ if(e.key===' '||e.code==='Space'){e.preventDefault();nova();return}
  {const m=e.key.toLowerCase();if(m.length===1&&'wasd'.includes(m)&&!e.ctrlKey&&!e.metaKey){G.k[m]=1;G.moveTo=null;e.preventDefault();return}}
  const k=e.key;if(k==='ArrowUp'){G.cur.l=clamp(G.cur.l-1,0,LN-1);e.preventDefault()}else if(k==='ArrowDown'){G.cur.l=clamp(G.cur.l+1,0,LN-1);e.preventDefault()}else if(k==='ArrowLeft'){G.cur.c=clamp(G.cur.c-1,0,CN-1);e.preventDefault()}else if(k==='ArrowRight'){G.cur.c=clamp(G.cur.c+1,0,CN-1);e.preventDefault()}
  else if(k==='Enter'||k===' '){tapSlot(G.cur.l,G.cur.c);e.preventDefault()}
@@ -389,7 +402,7 @@ function codex(){const ks=Object.keys(FORMS),n=ks.filter(k=>M.seen[k]).length;$(
  $('cxG').innerHTML=ks.map(k=>`<div class="${M.seen[k]?'':'un'}"><canvas width="132" height="88"></canvas>${M.seen[k]?FORMS[k].n:'？？？'}<br><span style="color:#9fb3c0">${FORMS[k].from?'由'+(M.seen[FORMS[k].from]?FORMS[FORMS[k].from].n:'？？？')+'进化':'基本型'}</span></div>`).join('');
  [...$('cxG').querySelectorAll('canvas')].forEach((cn,i)=>{const g=cn.getContext('2d');g.setTransform(2,0,0,2,0,0);if(M.seen[ks[i]])drawTurret(g,20,22,0,ks[i],0,.95);else{g.fillStyle='#ffffff22';g.beginPath();g.arc(28,22,12,0,7);g.fill();g.fillStyle='#ffffff55';g.font='900 16px sans-serif';g.textAlign='center';g.fillText('?',28,28)}});
  $('codex').classList.add('on');$('bCxX').focus({preventScroll:true})}
-$('bCodex').onclick=codex;$('bCxX').onclick=()=>$('codex').classList.remove('on');
+$('bSkill').onclick=e=>{unlock();nova();if(!MANUAL&&!G.touch)cv.focus({preventScroll:true})};$('bCodex').onclick=codex;$('bCxX').onclick=()=>$('codex').classList.remove('on');
 $('modes').onclick=e=>{const b=e.target.closest('.card');if(b){unlock();setMode(b.dataset.mode)}};$('bMode').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.phase==='play'&&!G.paused)togglePause()});
 let last=0,uiT=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!MANUAL){for(let i=0;i<G.speed;i++)update(dt);uiT+=dt;if(uiT>.15){uiT=0;if(G.phase==='play')ui()}}render();requestAnimationFrame(frame)}
@@ -413,11 +426,12 @@ function cmd(c,...a){let msg='';
  else if(c==='wait'){const s=Math.min(15,+a[0]||1);for(let i=0;i<s*30&&G.phase==='play';i++)update(1/30)}
  else if(c==='hero'){G.moveTo={x:WALLX+18+(W-WALLX-34)*clamp(+a[1]||0,0,100)/100,y:laneY(clamp(+a[0]|0,0,LN-1))};msg='主炮正在移动'}
  else if(c==='buy')msg=G.phase!=='over'?'结算时才可购买':buy(a[0])?'已购买':'买不了（芯片不足、已满或代号错误）';
+ else if(c==='skill')msg=nova()?'已放出冲击波':'放不了（冷却中，还要 '+Math.ceil(Math.max(0,G.hero.sk))+' 秒，或主炮已倒下）';
  else if(c==='repair')msg=repair()?'已修补城墙':'修不了（城墙已满或金币不足，现在要 '+repCost()+' 金币）';
  else if(c==='mode')msg=setMode(a[0])?'已切换模式并重开：'+MO.n:'没有这个模式（classic、blitz、solo、boss）';
  else if(c==='restart')reset();
  ui();return(msg?msg+'\n':'')+state()}
-window.__game={codex,repair,MODS,setMode,showMenu,MODES,get MODE(){return MODE},buy,get M(){return M},state,cmd,get G(){return G},update,pick,reset,place,evolve,sell,at,kids,baseCost,FORMS,STATS,EVO,TIER,LN,CN,cur,ui};
+window.__game={nova,codex,repair,MODS,setMode,showMenu,MODES,get MODE(){return MODE},buy,get M(){return M},state,cmd,get G(){return G},update,pick,reset,place,evolve,sell,at,kids,baseCost,FORMS,STATS,EVO,TIER,LN,CN,cur,ui};
 </script>
 </body>
 </html>
