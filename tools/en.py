@@ -314,3 +314,17 @@ EXTRA={
 "收割者":"Reaper",
 }
 EXTRA["中立炮台出现：点它挑战，有奖励"]="Neutral turret: tap it to fight for a reward"
+EXTRA.update({
+"。它不会主动攻击，过一阵子就会离开；主炮的炮弹打中它三下，它就会苏醒还击（副炮台不会打它；手机上点它可以锁定，再把主炮移近）。限时内击倒才有奖励，否则它会撤退。":". It never attacks first and leaves after a while; hit it three times with the main turret and it wakes up and fights back (turrets ignore it; on a phone, tap it to lock on, then move closer). Destroy it within the time limit for a reward, or it withdraws. ",
+"第 3 波起，场上偶尔会出现":"From wave 3, the field sometimes hosts a ",
+"给金币或芯片；第 8 波起出现的":" pays coins or chips; the ",
+"强得多，会转移、召唤护卫、残血狂暴，击倒可以得到进化树里没有的隐藏型号。它头上的星数是危险度，量力而为。":", which appears from wave 8, is far stronger: it shifts lanes, summons escorts and enrages at low health, and destroying it grants a hidden form that is not on the evolution tree. The stars above it show the danger, so pick your fights.",
+"中立炮台":"neutral turret","哨兵":"Sentinel","守护者":"Guardian","中立":"Neutral ",
+"出现：攻击它就会开战":": attack it to start a fight",
+"已锁定：靠近开火":"Locked on: move closer","取消锁定":"Lock released",
+"再打":"","下就会激怒它":"more hits will provoke it",
+"苏醒了！":" awakens!","守护者狂暴！":"Guardian enraged!","守护者转移":"Guardian shifts","召唤护卫":"Escorts summoned",
+"主炮倒下，":"Main turret down: ","回复生命":" heals","撤退了":" withdrew",
+"哨兵宝藏":"Sentinel loot","守护者宝藏":"Guardian loot","金币 +3 芯片":"coins +3 chips",
+"金币或芯片":"coins or chips","隐藏进化":"hidden evolution","奖励：":"Reward: ",
+})
