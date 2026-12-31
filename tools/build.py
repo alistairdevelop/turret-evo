@@ -14,7 +14,7 @@ def q(t):
     t=t.replace("'","’");t=re.sub(r'(^|[\s(])"',r'\1“',t);return t.replace('"','”')
 table={k:q(EN[i]) for i,k in enumerate(keys) if i in EN and EN[i] is not None}
 table.update({k:q(v) for k,v in EXTRA.items()})
-old='共 29 种型号';table[keys[0].replace(old,old+'，另有 3 种隐藏型号')]=q(EN[0].replace('29 forms in all','29 forms in all plus 3 hidden ones'))
+table[keys[0].replace('共 29 种型号','共 34 种型号，另有 5 种隐藏型号')]=q(EN[0].replace('29 forms in all','34 forms in all plus 5 hidden ones'))
 missing={}
 def tr(text):
     def rep(m):
@@ -34,4 +34,4 @@ for a,b in [('臺','台'),('軟體','軟件'),('檔案','檔案'),('Noto Sans SC
 open(os.path.join(root,'tc.html'),'w',encoding='utf-8').write(tc)
 print('en.html, tc.html 已生成；未翻译片段',len(missing))
 if '-v' in sys.argv:
-    for k,v in sorted(missing.items(),key=lambda x:-len(x[0])):print(' ',k[:80])
+    for k,v in sorted(missing.items(),key=lambda x:-len(x[0])):print(' ',k)
