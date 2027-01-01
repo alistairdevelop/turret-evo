@@ -398,3 +398,24 @@ EXTRA.update({
 EXTRA.update({"护墙修好":"Fence repaired","护墙筑成":"Fence built","护墙被毁":"Fence destroyed","修护墙":"Fix fence","护墙完好":"Fence intact","筑护墙":"Fence",
 "修护墙 ⟦0⟧":"Fix fence ⟦0⟧","筑护墙 ⟦0⟧":"Fence ⟦0⟧",
 "选中副炮台后可以花金币":"Select a turret to spend coins on a ","（B 键），每行一道，立在前排炮位前面，替这一行的副炮台挡住敌人、炮弹和霸主炮击；受损可以再付钱修补，被毁就要重新购买。飞镖会飞越护墙；护墙不保护主炮，射向主炮的子弹会直接穿过。":" (B key): one per lane, standing in front of the front slot. It shields that lane’s turrets from enemies, shells and boss bombardment. Pay again to repair it; once destroyed it must be bought anew. Darts fly over it, and it does not protect the main turret: shots aimed at the main turret pass straight through."})
+EXTRA.update({"强化":"Power up","强化 ⟦0⟧/⟦1⟧":"Power up ⟦0⟧/⟦1⟧","强化 ⟦0⟧/⟦1⟧（已满）":"Power up ⟦0⟧/⟦1⟧ (max)","已是最终型号，可以继续强化：每级伤害":"Final form. Power it up: each level gives damage","、生命":", health",
+"提示":"Tip ","提示　":"Tip  ","副炮台受伤了，选中它可以花金币筑护墙":"Turret damaged: select it to buy a fence","最终型号可以继续强化，选中炮台查看":"Final forms can be powered up: select the turret",
+"副炮台进化到最终型号后，可以继续花金币":"Once a turret reaches its final form, keep spending coins to ","，最多 10 级，每级伤害":" it, up to 10 levels: each level gives damage","，价格逐级上升。":", at a rising price."})
+EXTRA.update({"，最多 10 级，每级伤害 +20%、生命 +15%，价格逐级上升。":", up to 10 levels: each gives +20% damage and +15% health, at a rising price.",
+"已是最终型号，可以继续强化：每级伤害 +20%、生命":"Final form. Each power-up level gives +20% damage and health",
+"单发重击，射程远，可贯穿 2 个敌人":"Heavy single shot, long range, pierces 2 enemies"})
+EXTRA.update({
+"弹珠炮":"Marble Gun","弹珠命中后，反弹到附近另一个敌人":"Marbles bounce to another nearby enemy","回旋轮":"Boomerang","轮刃飞出去再飞回来，来回各切一次":"A blade flies out and back, cutting both ways",
+"萤火台":"Firefly Lantern","不断放出萤火，自动追向最近的敌人":"Releases fireflies that chase the nearest enemy","双月轮":"Twin Moons","一次掷出两枚更大的月轮，来回切割":"Throws two larger crescents that cut out and back",
+"流萤":"Firefly Storm","萤火更密，每只可以连咬两个敌人":"Denser fireflies, each can bite two enemies","引力球":"Gravity Orb","缓慢滚动的重球，把敌人吸成一团再碾压":"A slow heavy orb that pulls enemies together and crushes them","寒萤":"Frost Fireflies","萤火咬中的敌人会减速":"Fireflies slow the enemies they bite",
+"近卫军":"Royal Guard","生命 +50%":"health +50%","磨刀石":"Whetstone","伤害 +22%":"damage +22%","断筋":"Hamstring","命中的敌人减速":"hits slow enemies","绞肉场":"Grindhouse","攻速 +20%":"fire rate +20%","行军鼓":"War Drum","观测哨":"Spotter","射程 +20%、伤害 +10%":"range +20%, damage +10%","火线":"Firing Line","伤害 +20%":"damage +20%","折射":"Refraction","射程 +15%、攻速 +12%":"range +15%, fire rate +12%","远近夹攻":"Near and Far","伤害 +12%、攻速 +10%":"damage +12%, fire rate +10%","烟花":"Fireworks","攻速 +15%、生命 +20%":"fire rate +15%, health +20%",
+"组合":"Combo","组合「":"Combo “","组合「⟦0⟧」":"Combo “⟦0⟧”","组合「⟦0⟧」：":"Combo “⟦0⟧”: ","同一行放两种不同系的炮台，会组成组合加成":"Two turret families in one lane form a combo bonus",
+"金币不足":"Not enough coins","经验不足":"Not enough XP","⟦0⟧ 金币＋⟦1⟧ 经验":"⟦0⟧ coins + ⟦1⟧ XP","金币＋⟦0⟧ 经验":"coins + ⟦0⟧ XP","已满级":"Max level","等级":"Level"})
+EXTRA.update({
+"，两座都得到加成。共有十种，例如长管加弹珠是「折射」，号角加刀轮是「近卫军」；进化卡片上会预先显示能组成哪一种。":" that strengthens both. There are ten, such as Refraction (long barrel + marble) and Royal Guard (horn + blade); the evolution cards show which one you would get.",
+"，最多 5 级，每级伤害 +20%、生命 +15%，价格逐级上升。":", up to 5 levels: each gives +20% damage and +15% health, at a rising price.",
+"第 ⟦0⟧ 级　经验 ⟦1⟧/⟦2⟧　可用经验":"Lv ⟦0⟧ · XP ⟦1⟧/⟦2⟧ · XP to spend","（弹珠、长管、散射、号角、刀轮），会自动组成":" (marble, long barrel, scatter, horn, blade), they form a ",
+"每发 ⟦0⟧⟦1⟧　每秒 ⟦2⟧ 次":"⟦0⟧⟦1⟧ dmg · ⟦2⟧/s","同一行的两座副炮台如果属于":"When the two turrets in a lane belong to ","不同系":"different families",
+"　组合「⟦0⟧」":" · Combo “⟦0⟧”","　组合「⟦0⟧」：":" · Combo “⟦0⟧”: ","射程 +20%、伤害":"range +20%, damage","射程 +15%、攻速":"range +15%, fire rate","伤害 +12%、攻速":"damage +12%, fire rate","攻速 +15%、生命":"fire rate +15%, health","生命":"health","伤害":"damage","攻速":"fire rate",
+"（要金币和经验，经验靠击倒敌人获得）":" (costs coins and XP, earned by defeating enemies)"})
+EXTRA.update({"　射程":" · range"})

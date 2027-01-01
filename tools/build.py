@@ -14,7 +14,9 @@ def q(t):
     t=t.replace("'","’");t=re.sub(r'(^|[\s(])"',r'\1“',t);return t.replace('"','”')
 table={k:q(EN[i]) for i,k in enumerate(keys) if i in EN and EN[i] is not None}
 table.update({k:q(v) for k,v in EXTRA.items()})
-table[keys[0].replace('共 29 种型号','共 34 种型号，另有 5 种隐藏型号')]=q(EN[0].replace('29 forms in all','34 forms in all plus 5 hidden ones'))
+table[keys[0].replace('共 29 种型号','共 34 种型号，另有 5 种隐藏型号').replace('双管','弹珠')]=q(EN[0].replace('29 forms in all','34 forms in all plus 5 hidden ones').replace('twin, long','marble, long'))
+i2=next(i for i,k in enumerate(keys) if '点已有的炮台可以进化。' in k)
+table[keys[i2].replace('可以进化。','可以进化（要金币和经验，经验靠击倒敌人获得）。')]=q(EN[i2].replace('to evolve it.','to evolve it (costs coins and XP, earned by defeating enemies).'))
 missing={}
 def tr(text):
     def rep(m):
