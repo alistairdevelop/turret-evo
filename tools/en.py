@@ -386,7 +386,7 @@ EXTRA.update({
 "两翼夹击":"Pincer","敌人只从最上和最下两行出现":"enemies only use the top and bottom lanes",
 "精英猎杀":"Elite Hunt","下一波多出五名精英":"five extra elites next wave","一项战利品":"one spoil","大军压境":"Horde","下一波敌人数量":"next wave enemy count","急攻":"Rush","下一波敌人速度":"next wave enemy speed",
 "接受：":"Accept: ","。城墙损失不超过 15% 就算成功，奖励：":". Lose no more than 15% of the wall to succeed. Reward: ","不接":"Decline","下一波照常进行":"The next wave comes as usual","悬赏：接不接？":"Bounty: take it?",
-"悬赏完成！":"Bounty complete!","悬赏失败：城墙损失过多":"Bounty failed: too much wall damage","悬赏":"Bounty","悬赏 ⟦0⟧：城墙还可损失":"Bounty ⟦0⟧: wall","：城墙还可损失":": wall can still lose ",
+"悬赏完成！":"Bounty complete!","悬赏失败：城墙损失过多":"Bounty failed: too much wall damage","悬赏":"Bounty","悬赏 ⟦0⟧：城墙还可损失":"Bounty ⟦0⟧: wall can still lose","：城墙还可损失":": wall can still lose ",
 "特殊波次：":"Special wave: ","下一波是特殊波次「⟦0⟧」：":"The next wave is special, “⟦0⟧”: ",
 "破盾":"Shield broken","现身":"Revealed","举盾":"Shield up","露出破绽！":"Exposed!","来袭":" incoming","来袭！":" incoming!","（暴怒）":" (enraged)","暴怒！":" enraged!",
 "，生命是普通的三倍。第 13 波起的":", with three times the health. From wave 13, ",
