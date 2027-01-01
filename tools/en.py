@@ -416,6 +416,9 @@ EXTRA.update({
 "，最多 5 级，每级伤害 +20%、生命 +15%，价格逐级上升。":", up to 5 levels: each gives +20% damage and +15% health, at a rising price.",
 "第 ⟦0⟧ 级　经验 ⟦1⟧/⟦2⟧　可用经验":"Lv ⟦0⟧ · XP ⟦1⟧/⟦2⟧ · XP to spend","（弹珠、长管、散射、号角、刀轮），会自动组成":" (marble, long barrel, scatter, horn, blade), they form a ",
 "每发 ⟦0⟧⟦1⟧　每秒 ⟦2⟧ 次":"⟦0⟧⟦1⟧ dmg · ⟦2⟧/s","同一行的两座副炮台如果属于":"When the two turrets in a lane belong to ","不同系":"different families",
-"　组合「⟦0⟧」":" · Combo “⟦0⟧”","　组合「⟦0⟧」：":" · Combo “⟦0⟧”: ","射程 +20%、伤害":"range +20%, damage","射程 +15%、攻速":"range +15%, fire rate","伤害 +12%、攻速":"damage +12%, fire rate","攻速 +15%、生命":"fire rate +15%, health","生命":"health","伤害":"damage","攻速":"fire rate",
+"　组合「⟦0⟧」":" · Combo “⟦0⟧”","　组合「⟦0⟧」：":" · Combo “⟦0⟧”: ","射程 +20%、伤害":"range +20%, damage","射程 +15%、攻速":"range +15%, fire rate","伤害 +12%、攻速":"damage +12%, fire rate","攻速 +15%、生命":"fire rate +15%, health","生命":"Health","伤害":"Damage","攻速":"Fire rate",
 "（要金币和经验，经验靠击倒敌人获得）":" (costs coins and XP, earned by defeating enemies)"})
 EXTRA.update({"　射程":" · range"})
+EXTRA.update({"首次组成 +2 芯片":"First time: +2 chips","首次组成":"First time:","最大功臣":"Top damage","　累计伤害 ⟦0⟧":" · total damage ⟦0⟧","　累计伤害":" · total damage","主炮":"Main turret",
+"同行组合 ⟦0⟧/⟦1⟧":"Lane combos ⟦0⟧/⟦1⟧","同行组合":"Lane combos","同一行放两座不同系的副炮台就会组成，每种首次组成奖励 2 芯片。":"Put two turrets from different families in one lane to form a combo. The first time you form each one pays 2 chips.","＋":"+"})
+EXTRA.update({"，创下新的最佳成绩":", a new best"})
