@@ -358,3 +358,15 @@ EXTRA.update({
 "主炮倒下，":"Main turret down: ","秒后归队":"s to return","损失":"Lost","主炮倒下期间不能放置":"Cannot place while the main turret is down","主炮倒下期间不能进化":"Cannot evolve while the main turret is down",
 })
 EXTRA.update({"主炮倒下：暂时不能放置或进化":"Main turret down: no placing or evolving","　主炮倒下":" · falls","次":"","　击倒中立炮台":" · neutral turrets destroyed"})
+EXTRA.update({
+"飞镖：飞越副炮台直扑城墙，近战打不到":"Dart: flies over turrets straight for the wall; melee cannot reach it",
+"射手：会向主炮开火，红色子弹可以闪避":"Gunner: fires at the main turret; red bullets can be dodged",
+"铁甲：有护甲，要用单发伤害高的炮台":"Ironclad: armoured, needs high damage per shot",
+"重炮手：远距离轰击副炮台，射程短的打不到它":"Bombard: shells turrets from afar; short-range turrets cannot reach it",
+"分裂体：击倒后分裂成两个三角":"Splitter: breaks into two Triangles when destroyed",
+"治疗者：替身边敌人回复生命，优先击倒":"Healer: heals nearby enemies, destroy it first",
+"自爆者：冲到副炮台旁边爆炸，尽早拦下":"Bomber: explodes beside a turret, stop it early",
+"精英：金色光圈，生命是普通的三倍":"Elite: golden ring, triple health",
+"霸主：会炮击副炮台，圈内敌人减伤；击破可选战利品":"Overlord: shells turrets and shields nearby enemies; destroy it for spoils",
+"新敌人　":"New enemy  ","击倒守护者解锁":"Destroy a Guardian to unlock",
+})
