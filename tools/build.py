@@ -38,11 +38,12 @@ print('en.html, tc.html 已生成；未翻译片段',len(missing))
 if '-v' in sys.argv:
     for k,v in sorted(missing.items(),key=lambda x:-len(x[0])):print(' ',k)
 
-# B 站 Toy 发布包：不带任何外部请求，打包成 toy/turret-evo-toy.zip
+# B 站 Toy 发布包：只引入官方 SDK，没有其他外部请求，打包成 toy/turret-evo-toy.zip
 import zipfile
 os.makedirs(os.path.join(root,'toy'),exist_ok=True)
 with zipfile.ZipFile(os.path.join(root,'toy','turret-evo-toy.zip'),'w',zipfile.ZIP_DEFLATED) as z:
     for n in ('index.html','tc.html','en.html'):
         t=open(os.path.join(root,n),encoding='utf-8').read()
         t=re.sub(r'<link href="https://fonts[^>]*>\n?','',t);assert 'https://' not in t,n
+        t=t.replace('<style>','<script src="//s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js"></script>\n<style>',1)
         z.writestr(n,t)
