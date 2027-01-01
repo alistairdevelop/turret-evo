@@ -370,3 +370,7 @@ EXTRA.update({
 "霸主：会炮击副炮台，圈内敌人减伤；击破可选战利品":"Overlord: shells turrets and shields nearby enemies; destroy it for spoils",
 "新敌人　":"New enemy  ","击倒守护者解锁":"Destroy a Guardian to unlock",
 })
+EXTRA.update({
+"近战：斩击身边所有敌人，并向远处掷出飞刃":"Melee: slashes every enemy nearby and throws blades at distant ones",
+"（刀轮台一系）斩击身边所有敌人，每隔两秒向本行远处的敌人掷出一把飞刃。自身特别耐打，受到的炮弹伤害减半，斩中敌人还会回复少量生命，适合放前排；主炮也可以进化成近战型号，贴身时受到的碰撞伤害大减。":" (the Blade Wheel line) slash every enemy around them and throw a blade at a distant enemy in their lane about every two seconds. They are very tough, take half damage from shells and recover a little health with each slash, ideal for the front slot. The main turret can also evolve into melee forms and then takes far less contact damage.",
+})
