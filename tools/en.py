@@ -357,3 +357,4 @@ EXTRA.update({
 "：立即损失四分之一金币，归队前不能放置或进化副炮台，而且每倒下一次，归队时间就更长（9 秒起，每次加 3 秒，最长 21 秒）；没有受伤一会儿就会自动回复。升到第 3、7、12 级时可以进化主炮。":": you lose a quarter of your coins at once, cannot place or evolve turrets until it returns, and each fall makes the wait longer (9 seconds at first, +3 each time, up to 21). It regenerates after a moment without damage and can evolve at levels 3, 7 and 12.",
 "主炮倒下，":"Main turret down: ","秒后归队":"s to return","损失":"Lost","主炮倒下期间不能放置":"Cannot place while the main turret is down","主炮倒下期间不能进化":"Cannot evolve while the main turret is down",
 })
+EXTRA.update({"主炮倒下：暂时不能放置或进化":"Main turret down: no placing or evolving","　主炮倒下":" · falls","次":"","　击倒中立炮台":" · neutral turrets destroyed"})
