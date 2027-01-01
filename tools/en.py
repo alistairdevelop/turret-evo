@@ -395,3 +395,6 @@ EXTRA.update({
 "霸主有四种：第 5 波是":"There are four bosses: wave 5 brings the ","，第 10 波":", wave 10 the ","不断放出小怪，第 15 波":", which keeps releasing minions, wave 15 the ","会举盾，要等它露出破绽，第 20 波":", which raises a shield (wait for the opening), and wave 20 the ","会闪到别的行；第 25 波起轮流出现。":", which blinks between lanes. From wave 25 they take turns.",
 "第 11 波起会有":"From wave 11 there are ","特殊波次":"special waves","，例如蜂群、空袭、铁甲纵队，上一波时会在下方面板预告。同时会出现":" such as swarms, air raids and armored columns, announced in the panel below one wave ahead. There are also ","，可以接或不接：接了下一波更难，城墙损失不超过 15% 就能拿到大奖。":"s you can take or decline: the next wave gets harder, but losing no more than 15% of the wall wins a big reward.",
 })
+EXTRA.update({"护墙修好":"Fence repaired","护墙筑成":"Fence built","护墙被毁":"Fence destroyed","修护墙":"Fix fence","护墙完好":"Fence intact","筑护墙":"Fence",
+"修护墙 ⟦0⟧":"Fix fence ⟦0⟧","筑护墙 ⟦0⟧":"Fence ⟦0⟧",
+"选中副炮台后可以花金币":"Select a turret to spend coins on a ","（B 键），每行一道，立在前排炮位前面，替这一行的副炮台挡住敌人、炮弹和霸主炮击；受损可以再付钱修补，被毁就要重新购买。飞镖会飞越护墙；护墙不保护主炮，射向主炮的子弹会直接穿过。":" (B key): one per lane, standing in front of the front slot. It shields that lane’s turrets from enemies, shells and boss bombardment. Pay again to repair it; once destroyed it must be bought anew. Darts fly over it, and it does not protect the main turret: shots aimed at the main turret pass straight through."})
