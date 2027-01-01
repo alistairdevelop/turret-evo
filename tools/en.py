@@ -352,3 +352,8 @@ EXTRA.update({
 "之后出场的敌人速度":"Later enemies' speed","之后出场的敌人生命":"Later enemies' HP","城墙上限 +40 并回满":"Wall max +40 and fully repaired",
 })
 EXTRA["战利品"]="Spoils"
+EXTRA.update({
+"主炮被敌人碰到会受伤。":"The main turret is hurt by touching enemies. ","倒下有惩罚":"Falling is punished",
+"：立即损失四分之一金币，归队前不能放置或进化副炮台，而且每倒下一次，归队时间就更长（9 秒起，每次加 3 秒，最长 21 秒）；没有受伤一会儿就会自动回复。升到第 3、7、12 级时可以进化主炮。":": you lose a quarter of your coins at once, cannot place or evolve turrets until it returns, and each fall makes the wait longer (9 seconds at first, +3 each time, up to 21). It regenerates after a moment without damage and can evolve at levels 3, 7 and 12.",
+"主炮倒下，":"Main turret down: ","秒后归队":"s to return","损失":"Lost","主炮倒下期间不能放置":"Cannot place while the main turret is down","主炮倒下期间不能进化":"Cannot evolve while the main turret is down",
+})

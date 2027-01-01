@@ -62,7 +62,7 @@ details{margin-top:12px;font-size:14px;color:#c5d3da}summary{cursor:pointer;font
 <div id="stats"></div>
 <nav class="lang" aria-label="Language"><a href="index.html">&#31616;&#20307;</a><a href="tc.html">&#32321;&#39636;</a><a href="en.html">English</a></nav>
 <details><summary>玩法</summary><ul>
-<li><b>主炮由你操控</b>：按 W、A、S、D 移动，鼠标指向哪里就向哪里开火，可以打任何一行。手机上拖动画面移动主炮，主炮会自动瞄准最近的敌人。</li><li>主炮被敌人碰到会受伤，倒下后 9 秒在城墙前归队；没有受伤一会儿就会自动回复。升到第 3、7、12 级时可以进化主炮。</li><li>你不可能同时守五行，所以要用金币放副炮台：每行只有前后两个炮位，全场共十个。点空的炮位放一座单管炮，点已有的炮台可以进化或卖出。炮台自动开火，但<b>只打自己那一行</b>的敌人；散射、爆破、喷火类可以兼顾上下相邻两行，追踪弹可以打任何一行。</li><li>每一行右边的红色数字是下一波会从该行出现的敌人数目，可以据此提前布防。</li><li>前面的炮位较早开火，但也先挨打；后面的炮位较安全。</li>
+<li><b>主炮由你操控</b>：按 W、A、S、D 移动，鼠标指向哪里就向哪里开火，可以打任何一行。手机上拖动画面移动主炮，主炮会自动瞄准最近的敌人。</li><li>主炮被敌人碰到会受伤。<b>倒下有惩罚</b>：立即损失四分之一金币，归队前不能放置或进化副炮台，而且每倒下一次，归队时间就更长（9 秒起，每次加 3 秒，最长 21 秒）；没有受伤一会儿就会自动回复。升到第 3、7、12 级时可以进化主炮。</li><li>你不可能同时守五行，所以要用金币放副炮台：每行只有前后两个炮位，全场共十个。点空的炮位放一座单管炮，点已有的炮台可以进化或卖出。炮台自动开火，但<b>只打自己那一行</b>的敌人；散射、爆破、喷火类可以兼顾上下相邻两行，追踪弹可以打任何一行。</li><li>每一行右边的红色数字是下一波会从该行出现的敌人数目，可以据此提前布防。</li><li>前面的炮位较早开火，但也先挨打；后面的炮位较安全。</li>
 <li>敌人沿着自己那一行前进，遇到炮台会停下来攻击它；飞镖会飞越炮台，直接打城墙。</li>
 <li>击倒敌人和守住每一波都有金币。场上炮台愈多，下一座愈贵。卖出炮台可取回一半花费。</li>
 <li>打倒敌人也会累积经验，升级时三选一，强化全体炮台。</li>
@@ -233,7 +233,7 @@ function heroStep(dt){const h=G.hero;if(h.sk>0)h.sk-=dt;if(G.bot&&h.sk<=0&&h.dea
  const n=Math.hypot(vx,vy);if(n){const sp=(165*F+20)*(themeOf(G.wave).fx.hsp||1);h.x=clamp(h.x+vx/n*sp*dt,WALLX+18,W-16);h.y=clamp(h.y+vy/n*sp*dt,24,H-24)}
  if(h.hurt>0)h.hurt-=dt;else h.hp=Math.min(h.max,h.hp+h.max*.035*dt);
  for(const e of G.foes){if(e.dead)continue;if(Math.hypot(e.x-h.x,e.y-h.y)<e.size+15){h.hp-=e.atk*1.3*dt*(FORMS[h.form].melee?.35:1);h.hurt=2.5;h.flash=.1}}
- if(h.hp<=0){h.dead=9;G.shake=.3;SFX.boom();float(h.x,h.y-24,'主炮倒下，9 秒后归队','#ff8a80',1);G.log.push('主炮倒下');for(let i=0;i<20;i++)G.fx.push({x:h.x,y:h.y,vx:rnd(-180,180),vy:rnd(-220,40),t:rnd(.3,.7),c:'#ffd75e',r:rnd(2,5)})}}
+ if(h.hp<=0){G.deaths=(G.deaths|0)+1;const ds=Math.min(21,6+3*G.deaths),lost=Math.floor(G.coin*.25);h.dead=ds;G.coin-=lost;G.shake=.3;SFX.boom();float(h.x,h.y-24,'主炮倒下，'+ds+' 秒后归队','#ff8a80',1);if(lost)float(h.x,h.y-44,'损失 '+lost+' 金币','#ffd75e',1);G.log.push('主炮倒下，损失 '+lost+' 金币，'+ds+' 秒内不能放置或进化副炮台');G.sel=null;ui();panel();for(let i=0;i<20;i++)G.fx.push({x:h.x,y:h.y,vx:rnd(-180,180),vy:rnd(-220,40),t:rnd(.3,.7),c:'#ffd75e',r:rnd(2,5)})}}
 function heroAim(h){if(G.mx!=null&&!G.bot){h.aim=Math.atan2(G.my-h.y,G.mx-h.x);return}if(G.npc&&G.npc.tgt&&!nearest(h.x,h.y,0,200*F+40)[0]){h.aim=Math.atan2(G.npc.y-h.y,G.npc.x-h.x);return}let[e,d]=nearest(h.x,h.y);if(e&&e.type==='npc'){const[o,od]=nearest(h.x,h.y,x=>x.type!=='npc',260*F+60);if(o){e=o;d=od}}if(e)h.aim=Math.atan2(e.y-h.y,e.x-(e.stop?0:e.spd*d/500)-h.x)}
 function update(dt){
  if(G.phase!=='play'||G.paused)return;G.t+=dt;if(G.hint>0)G.hint-=dt;
@@ -310,9 +310,9 @@ function update(dt){
 function killTurret(t){G.log.push(`第${t.l}行格${t.c}的${FORMS[t.form].n}被毁`);G.ts=G.ts.filter(x=>x!==t);if(G.sel===t){G.sel=null;panel()}float(t.x,t.y-20,FORMS[t.form].n+'被毁','#ff8a80',1);G.shake=.35;G.fx.push({x:t.x,y:t.y,ring:70,t:.25});SFX.boom();for(let i=0;i<16;i++)G.fx.push({x:t.x,y:t.y,vx:rnd(-160,160),vy:rnd(-200,40),t:rnd(.3,.7),c:'#8fa5b0',r:rnd(2,5)})}
 function dmgWall(d){if(!G.wl||G.t-G.wl>3){G.wl=G.t;G.log.push('城墙正在受攻击')}G.wallHp-=d;G.shake=Math.max(G.shake,.08);G.wallFlash=.12;SFX.wall();float(WALLX+10,rnd(60,H-40),'-'+Math.round(d),'#ff8a80')}
 // 布防
-function place(l,c){if(G.phase!=='play')return false;if(MO.noT){float(slotX(c),laneY(l)-10,'这个模式不能放副炮台','#ff8a80');return false}const cost=baseCost();if(!(l>=0&&l<LN&&c>=0&&c<CN&&Number.isInteger(l)&&Number.isInteger(c))||at(l,c))return false;if(G.coin<cost){float(slotX(c),laneY(l)-10,`要 ${cost} 金币`,'#ff8a80');SFX.no();return false}
+function place(l,c){if(G.phase!=='play')return false;if(G.hero.dead>0){float(slotX(c),laneY(l)-10,'主炮倒下期间不能放置','#ff8a80');SFX.no();return false}if(MO.noT){float(slotX(c),laneY(l)-10,'这个模式不能放副炮台','#ff8a80');return false}const cost=baseCost();if(!(l>=0&&l<LN&&c>=0&&c<CN&&Number.isInteger(l)&&Number.isInteger(c))||at(l,c))return false;if(G.coin<cost){float(slotX(c),laneY(l)-10,`要 ${cost} 金币`,'#ff8a80');SFX.no();return false}
  G.coin-=cost;const t=mkTurret(l,c,'base');t.spent=cost;G.ts.push(t);G.built++;SFX.pick();G.sel=t;ui();panel();return true}
-function evolve(t,k){if(!t||G.phase!=='play'||FORMS[k].from!==t.form)return false;const cost=EVO[TIER(k)];if(G.coin<cost){SFX.no();return false}mark(k,t.x,t.y);
+function evolve(t,k){if(!t||G.phase!=='play'||FORMS[k].from!==t.form)return false;if(G.hero.dead>0){float(t.x,t.y-26,'主炮倒下期间不能进化','#ff8a80');SFX.no();return false}const cost=EVO[TIER(k)];if(G.coin<cost){SFX.no();return false}mark(k,t.x,t.y);
  G.coin-=cost;t.spent+=cost;const r=t.hp/t.max;t.form=k;t.max=thp(t);t.hp=t.max*Math.max(r,.6);t.bi=0;t.sumT=.5;SFX.evo();for(let i=0;i<18;i++)G.fx.push({x:t.x,y:t.y,vx:rnd(-160,160),vy:rnd(-220,60),t:rnd(.3,.7),c:'#ffd75e',r:rnd(2,4)});ui();panel();return true}
 const repCost=()=>Math.round((30+10*G.repairs)*(G.ev&&G.ev.cost||1));function repair(){const c=repCost();if(G.phase!=='play'||G.wallHp>=G.wallMax)return false;if(G.coin<c){SFX.no();return false}G.coin-=c;G.repairs++;G.wallHp=Math.min(G.wallMax,G.wallHp+25);G.wallAt=Math.min(G.wallAt,G.wallHp);SFX.lv();float(WALLX+34,H/2,'修墙 +25','#7be08f',1);ui();return true}
 function sell(t){if(!t||G.ts.length<1||G.phase!=='play')return;G.coin+=Math.round((t.spent||20)*.5);G.ts=G.ts.filter(x=>x!==t);G.sel=null;SFX.pick();ui();panel()}
