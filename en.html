@@ -88,46 +88,46 @@ const SFX={shot(p){const n=performance.now();if(n-lastShot<45)return;lastShot=n;
 // 炮台型号：b=[横向偏移, 角度, 长, 阔]
 const FORMS={
  base:{n:'Single',d:'The balanced basic form',b:[[0,0,26,10]],dm:1,rm:1,sm:1,range:.78},
- twin:{n:'Twin',d:'Two barrels alternate for a much higher fire rate',from:'base',b:[[-7,0,26,8],[7,0,26,8]],alt:1,dm:1.04,rm:1.8,sm:1,range:.78},
- sniper:{n:'Long Barrel',d:'Heavy single shot, long range, pierces 1 enemy',from:'base',b:[[0,0,40,8]],dm:0.98,rm:.55,sm:1.7,range:1.3,pierce:1},
+ twin:{n:'Twin',d:'Two barrels alternate for a much higher fire rate',from:'base',b:[[-7,0,26,8],[7,0,26,8]],alt:1,dm:1.2,rm:1.8,sm:1,range:.78},
+ sniper:{n:'Long Barrel',d:'Heavy single shot, long range, pierces 1 enemy',from:'base',b:[[0,0,40,8]],dm:1.15,rm:.55,sm:1.7,range:1.3,pierce:1},
  scatter:{n:'Scatter',d:'Fires 5 pellets, short range, brutal up close',from:'base',b:[[0,0,20,18]],pellets:5,spread:.5,dm:.62,rm:.85,sm:.9,range:.6},
- horn:{n:'War Horn',d:'Summons melee drones to block at the wall, up to 4',from:'base',b:[[0,0,18,14]],dm:.8,rm:.75,sm:1,range:.78,summon:{max:4,every:5,k:1.40}},
- triple:{n:'Triple',d:'Three barrels fire together in a fan',from:'twin',b:[[0,-.24,24,8],[0,0,28,8],[0,.24,24,8]],dm:0.98,rm:1.55,sm:1,range:.78},
- gatling:{n:'Gatling',d:'Extreme fire rate, weak shots, poor accuracy',from:'twin',b:[[-5,0,30,5],[0,0,32,5],[5,0,30,5]],alt:1,dm:0.63,rm:3.4,sm:1.1,range:.74,jit:.12},
- rail:{n:'Piercer',d:'Shells pierce the whole column, extreme range',from:'sniper',b:[[0,0,48,9]],dm:1.32,rm:.45,sm:3.2,range:1.7,pierce:99,trail:1},
- hunter:{n:'Hunter',d:'Shells home in on enemies, with a chance of 3× crits',from:'sniper',b:[[0,0,38,7],[0,0,14,14]],dm:0.78,rm:.7,sm:1.6,range:1.3,pierce:1,homing:3,crit:.25,critX:3},
- mortar:{n:'Mortar',d:'Shells explode on landing over a wide area',from:'scatter',b:[[0,0,22,20]],dm:2.6,rm:.6,sm:.85,range:.88,splash:58},
- flame:{n:'Flamer',d:'Continuous short-range flame that burns through everything',from:'scatter',b:[[0,0,24,14],[0,0,30,8]],dm:.4,rm:6,sm:.7,range:.52,pierce:99,jit:.28,flame:1},
- barracks:{n:'Barracks',d:'Up to 8 drones, half of them ranged',from:'horn',b:[[0,0,18,16]],dm:.8,rm:.75,sm:1,range:.78,summon:{max:8,every:3.5,k:1.40,arch:1}},
- battery:{n:'Battery',d:'Two auto-firing side guns sit on the wall',from:'horn',b:[[0,0,22,12]],dm:.85,rm:.85,sm:1,range:.78,minis:2},
- barrage:{n:'Barrage',d:'Five barrels, a storm of fire',from:'triple',b:[[0,-.4,22,7],[0,-.2,25,7],[0,0,28,8],[0,.2,25,7],[0,.4,22,7]],dm:1.20,rm:1.7,sm:1,range:.8},
- storm:{n:'Storm Gatling',d:'Faster fire; bullets pierce 1 enemy',from:'gatling',b:[[-7,0,30,5],[-2.5,0,34,5],[2.5,0,34,5],[7,0,30,5]],alt:1,dm:0.68,rm:4.6,sm:1.2,range:.78,jit:.1,pierce:1},
+ horn:{n:'War Horn',d:'Summons melee drones to block at the wall, up to 4',from:'base',b:[[0,0,18,14]],dm:1.2,rm:.75,sm:1,range:.78,summon:{max:4,every:5,k:2.4}},
+ triple:{n:'Triple',d:'Three barrels fire together in a fan',from:'twin',b:[[0,-.24,24,8],[0,0,28,8],[0,.24,24,8]],dm:1.2,rm:1.55,sm:1,range:.78},
+ gatling:{n:'Gatling',d:'Extreme fire rate, weak shots, poor accuracy',from:'twin',b:[[-5,0,30,5],[0,0,32,5],[5,0,30,5]],alt:1,dm:0.82,rm:3.4,sm:1.1,range:.74,jit:.12},
+ rail:{n:'Piercer',d:'Shells pierce the whole column, extreme range',from:'sniper',b:[[0,0,48,9]],dm:1.45,rm:.45,sm:3.2,range:1.7,pierce:99,trail:1},
+ hunter:{n:'Hunter',d:'Shells home in on enemies, with a chance of 3× crits',from:'sniper',b:[[0,0,38,7],[0,0,14,14]],dm:0.97,rm:.7,sm:1.6,range:1.3,pierce:1,homing:3,crit:.25,critX:3},
+ mortar:{n:'Mortar',d:'Shells explode on landing over a wide area',from:'scatter',b:[[0,0,22,20]],dm:2.05,rm:.6,sm:.85,range:.88,splash:54},
+ flame:{n:'Flamer',d:'Continuous short-range flame that burns through everything',from:'scatter',b:[[0,0,24,14],[0,0,30,8]],dm:0.53,rm:6,sm:.7,range:.52,pierce:99,jit:.28,flame:1},
+ barracks:{n:'Barracks',d:'Up to 8 drones, half of them ranged',from:'horn',b:[[0,0,18,16]],dm:1.5,rm:.75,sm:1,range:.78,summon:{max:8,every:3.5,k:3,arch:1}},
+ battery:{n:'Battery',d:'Two auto-firing side guns sit on the wall',from:'horn',b:[[0,0,22,12]],dm:1.2,rm:.85,sm:1,range:.78,minis:2},
+ barrage:{n:'Barrage',d:'Five barrels, a storm of fire',from:'triple',b:[[0,-.4,22,7],[0,-.2,25,7],[0,0,28,8],[0,.2,25,7],[0,.4,22,7]],dm:1.35,rm:1.7,sm:1,range:.8},
+ storm:{n:'Storm Gatling',d:'Faster fire; bullets pierce 1 enemy',from:'gatling',b:[[-7,0,30,5],[-2.5,0,34,5],[2.5,0,34,5],[7,0,30,5]],alt:1,dm:0.84,rm:4.6,sm:1.2,range:.78,jit:.1,pierce:1},
  orbital:{n:'Railgun',d:'One shot through the whole field, enormous power',from:'rail',b:[[0,0,54,11],[0,0,20,16]],dm:2.30,rm:.42,sm:4,range:2.2,pierce:99,trail:1,big:1},
- deadeye:{n:'Marksman',d:'Higher crit chance, 3.5× crits, tight homing',from:'hunter',b:[[0,0,42,7],[0,0,16,16]],dm:0.84,rm:.75,sm:1.7,range:1.4,pierce:2,homing:5,crit:.4,critX:3.5},
- rocket:{n:'Rocket',d:'Homing rockets with a bigger blast',from:'mortar',b:[[-6,0,24,9],[6,0,24,9]],alt:1,dm:3,rm:.8,sm:1,range:1.1,splash:78,homing:3},
- furnace:{n:'Furnace',d:'Wider flame; burnt enemies keep taking damage',from:'flame',b:[[0,0,26,20],[0,0,34,10]],dm:.5,rm:7,sm:.75,range:.6,pierce:99,jit:.4,flame:1,burn:1},
- legion:{n:'Legion',d:'Up to 12 stronger drones',from:'barracks',b:[[0,0,20,18]],dm:.85,rm:.8,sm:1,range:.78,summon:{max:12,every:2.5,k:2.24,arch:1}},
- bulwark:{n:'Heavy Line',d:'Three heavy shells, each piercing 2 enemies',from:'triple',b:[[0,-.2,26,11],[0,0,30,11],[0,.2,26,11]],dm:1.40,rm:1.05,sm:1,range:.85,pierce:2,fat:1},
- frost:{n:'Frost Gatling',d:'Enemies hit are slowed',from:'gatling',b:[[-5,0,30,5],[0,0,34,6],[5,0,30,5]],alt:1,dm:0.71,rm:3.8,sm:1.2,range:.78,jit:.1,slow:1},
+ deadeye:{n:'Marksman',d:'Higher crit chance, 3.5× crits, tight homing',from:'hunter',b:[[0,0,42,7],[0,0,16,16]],dm:1,rm:.75,sm:1.7,range:1.4,pierce:2,homing:5,crit:.4,critX:3.5},
+ rocket:{n:'Rocket',d:'Homing rockets with a bigger blast',from:'mortar',b:[[-6,0,24,9],[6,0,24,9]],alt:1,dm:2.25,rm:.8,sm:1,range:1.1,splash:70,homing:3},
+ furnace:{n:'Furnace',d:'Wider flame; burnt enemies keep taking damage',from:'flame',b:[[0,0,26,20],[0,0,34,10]],dm:0.62,rm:7,sm:.75,range:.6,pierce:99,jit:.4,flame:1,burn:1},
+ legion:{n:'Legion',d:'Up to 12 stronger drones',from:'barracks',b:[[0,0,20,18]],dm:1.5,rm:.8,sm:1,range:.78,summon:{max:12,every:2.5,k:4,arch:1}},
+ bulwark:{n:'Heavy Line',d:'Three heavy shells, each piercing 2 enemies',from:'triple',b:[[0,-.2,26,11],[0,0,30,11],[0,.2,26,11]],dm:1.6,rm:1.05,sm:1,range:.85,pierce:2,fat:1},
+ frost:{n:'Frost Gatling',d:'Enemies hit are slowed',from:'gatling',b:[[-5,0,30,5],[0,0,34,6],[5,0,30,5]],alt:1,dm:0.88,rm:3.8,sm:1.2,range:.78,jit:.1,slow:1},
  chain:{n:'Chain Gun',d:'Lightning jumps to 3 nearby enemies on hit',from:'rail',b:[[0,0,44,9],[0,0,22,14]],dm:1.29,rm:.6,sm:3,range:1.5,pierce:1,trail:1,chain:3},
- blade:{n:'Blade Wheel',d:'Melee: spinning blades slash every enemy nearby; tougher body',from:'base',b:[],melee:66,dm:2.9,rm:.9,sm:1,range:.2,hpm:1.8},
- saw:{n:'Saw',d:'Melee: bigger blades, faster slashes',from:'blade',b:[],melee:88,dm:2.5,rm:1.5,sm:1,range:.2,hpm:1.8},
- thorn:{n:'Thorn Keep',d:'Melee: very tough; slashed enemies are slowed',from:'blade',b:[],melee:74,dm:3.2,rm:.8,sm:1,range:.2,hpm:3,slow:1},
- grinder:{n:'Grinder',d:'Melee: rapid slashes that leave enemies burning',from:'saw',b:[],melee:98,dm:1.95,rm:2.6,sm:1,range:.2,hpm:2,burn:1},
- bastion:{n:'Bastion',d:'Melee: extremely tough; every slash knocks enemies back',from:'thorn',b:[],melee:88,dm:3.8,rm:.75,sm:1,range:.2,hpm:4.5,slow:1,kb:1},
+ blade:{n:'Blade Wheel',d:'Melee: spinning blades slash every enemy nearby; tougher body',from:'base',b:[],melee:74,dm:3.6,rm:.9,sm:1,range:.2,hpm:1.8},
+ saw:{n:'Saw',d:'Melee: bigger blades, faster slashes',from:'blade',b:[],melee:102,dm:3.9,rm:1.5,sm:1,range:.2,hpm:1.8},
+ thorn:{n:'Thorn Keep',d:'Melee: very tough; slashed enemies are slowed',from:'blade',b:[],melee:88,dm:4.9,rm:.8,sm:1,range:.2,hpm:3,slow:1},
+ grinder:{n:'Grinder',d:'Melee: rapid slashes that leave enemies burning',from:'saw',b:[],melee:110,dm:2.6,rm:2.6,sm:1,range:.2,hpm:2,burn:1},
+ bastion:{n:'Bastion',d:'Melee: extremely tough; every slash knocks enemies back',from:'thorn',b:[],melee:100,dm:5.8,rm:.75,sm:1,range:.2,hpm:4.5,slow:1,kb:1},
  prism:{n:'Prism',d:'Three piercing beams; lightning jumps twice on hit',hid:1,b:[[0,-.3,30,7],[0,.3,30,7],[0,0,36,8]],dm:1,rm:1.35,sm:1.5,range:1.1,pierce:2,chain:2,trail:1},
  star:{n:'Star Ring',d:'Eight barrels fire in every direction and the shells curve towards enemies',hid:1,b:[0,1,2,3,4,5,6,7].map(i=>[0,i*.7854,25,8]),dm:.8,rm:1.3,sm:1.1,range:1,pierce:1,homing:4.5},
  reaper:{n:'Reaper',d:'Two homing shots, high crit chance, lightning on hit',hid:1,b:[[-7,0,34,7],[7,0,34,7]],dm:.8,rm:1,sm:1.6,range:1.3,pierce:1,homing:4,crit:.32,critX:3,chain:1},
  meteor:{n:'Meteor',d:'Homing meteors with a huge blast',hid:1,b:[[0,0,30,16]],dm:1.7,rm:.7,sm:.9,range:1.2,splash:110,homing:3,big:1},
  tempest:{n:'Tempest',d:'Melee: a huge blade ring that slows and burns',hid:1,b:[],melee:118,dm:1.9,rm:1.7,sm:1,range:.2,hpm:1,slow:1,burn:1},
- pack:{n:'Pack',d:'Fires two homing shots at once',from:'hunter',b:[[-6,0,34,7],[6,0,34,7]],dm:0.68,rm:.75,sm:1.6,range:1.3,pierce:1,homing:4,crit:.25,critX:3},
- colossus:{n:'Colossus',d:'Very slow, but one shell levels half the screen',from:'mortar',b:[[0,0,28,26]],dm:5.2,rm:.34,sm:.8,range:1,splash:120},
- blizzard:{n:'Blizzard',d:'Wide frost mist: lower damage but slows enemies heavily',from:'flame',b:[[0,0,26,20],[0,0,34,12]],dm:.46,rm:7,sm:.75,range:.62,pierce:99,jit:.42,flame:1,slow:1,ice:1},
- knights:{n:'Knights',d:'Only 6 drones, but each is extremely tough',from:'barracks',b:[[0,0,20,18]],dm:.85,rm:.8,sm:1,range:.78,summon:{max:6,every:4,k:4.76}},
- lasers:{n:'Laser Tower',d:'Three side guns fire lasers that pierce for double damage',from:'battery',b:[[0,0,24,14]],dm:.95,rm:.9,sm:1,range:.8,minis:3,miniP:3,miniD:.95},
- fortress:{n:'Fortress',d:'Four side guns fire together',from:'battery',b:[[0,0,24,14]],dm:.95,rm:.9,sm:1,range:.8,minis:4,miniD:1.25}};
+ pack:{n:'Pack',d:'Fires two homing shots at once',from:'hunter',b:[[-6,0,34,7],[6,0,34,7]],dm:0.82,rm:.75,sm:1.6,range:1.3,pierce:1,homing:4,crit:.25,critX:3},
+ colossus:{n:'Colossus',d:'Very slow, but one shell levels half the screen',from:'mortar',b:[[0,0,28,26]],dm:4.2,rm:.34,sm:.8,range:1,splash:110},
+ blizzard:{n:'Blizzard',d:'Wide frost mist: lower damage but slows enemies heavily',from:'flame',b:[[0,0,26,20],[0,0,34,12]],dm:0.58,rm:7,sm:.75,range:.62,pierce:99,jit:.42,flame:1,slow:1,ice:1},
+ knights:{n:'Knights',d:'Only 6 drones, but each is extremely tough',from:'barracks',b:[[0,0,20,18]],dm:1.5,rm:.8,sm:1,range:.78,summon:{max:6,every:4,k:8}},
+ lasers:{n:'Laser Tower',d:'Three side guns fire lasers that pierce for double damage',from:'battery',b:[[0,0,24,14]],dm:1.25,rm:.9,sm:1,range:.8,minis:3,miniP:3,miniD:.95},
+ fortress:{n:'Fortress',d:'Four side guns fire together',from:'battery',b:[[0,0,24,14]],dm:1.25,rm:.9,sm:1,range:.8,minis:4,miniD:1.25}};
 
-const TIER=k=>{if(FORMS[k].hid)return G&&G.hero&&G.hero.ht||3;let n=0;while(FORMS[k].from){n++;k=FORMS[k].from}return n},EVO=[0,70,160,340];
+const TIER=k=>{if(FORMS[k].hid)return G&&G.hero&&G.hero.ht||3;let n=0;while(FORMS[k].from){n++;k=FORMS[k].from}return n},EVO=[0,80,185,390];
 const nxt=k=>{const ks=kids(k);return'<br><i class="nx">'+(ks.length?'Evolves into: '+ks.map(x=>FORMS[x].n).join(', '):'Final form')+'</i>'},
 statLine=(k,hero)=>{const c=cur({form:k,hero}),f=c.f,n=f.pellets||(f.alt||f.flame||f.homing||f.b.length>1&&(f.splash||f.trail||f.crit||f.summon)?1:f.b.length);return`${Math.round(c.dmg)}${n>1?'×'+n:''} dmg · ${c.rate.toFixed(1)}/s · range ${Math.round(c.range/W*100)}%`};
 const kids=k=>Object.keys(FORMS).filter(x=>FORMS[x].from===k);
@@ -177,12 +177,12 @@ function buy(k){const l=M.lv[k]|0,c=mcost(l);if(!META[k]||l>=MMAX||M.chips<c)ret
 let G;const loadBest=()=>{try{return+localStorage.getItem('turret-evo-best'+sfx())||0}catch(e){return 0}};
 function mkTurret(l,c,form){const t={l,c,x:slotX(c),y:laneY(l),form,aim:0,cd:rnd(0,.3),bi:0,recoil:0,sumT:1,miniT:0,spent:0,flash:0};t.max=thp(t);t.hp=t.max;return t}
 const thp=t=>(70+40*TIER(t.form))*(1+.2*G.st.wall)*(FORMS[t.form].summon?1.3:1)*(FORMS[t.form].hpm||1);
-function reset(){const sp=G?G.speed:1,pool=MODS.filter(m=>!MO.noT||!(m.cost||m.tur)),mod=MANUAL&&!window.__mods?{n:'Standard',d:''}:pool[Math.random()*pool.length|0];if(G&&G.score>G.best)try{localStorage.setItem('turret-evo-best'+sfx(),G.score)}catch(e){}G={tips:{},tipQ:[],tipT:0,rel:{},rels:[],t:0,wave:0,waveT:0,gap:2.5,queue:[],qt:0,foes:[],shots:[],eshots:[],units:[],fx:[],txt:[],ts:[],wallHp:100+15*ml('wall'),wallMax:100+15*ml('wall'),lv:1,xp:0,score:0,kills:0,bossK:0,coin:(MO.coin||100)+20*ml('coin'),st:{dmg:0,rate:0,bspd:0,pierce:0,wall:0,regen:0},shake:0,phase:'play',pending:0,banner:0,paused:false,hint:9,speed:sp,best:loadBest(),cur:{l:2,c:1},sel:null,built:0,log:[],mod,perfect:0,repairs:0,ev:null,evNext:null,evEnd:0,evFlash:0};G.wallHp=G.wallMax+=mod.wall||0;G.wallAt=G.wallHp;if(mod.d)G.log.push('本局变数：'+mod.n+' ('+mod.d+')');
+function reset(){const sp=G?G.speed:1,pool=MODS.filter(m=>!MO.noT||!(m.cost||m.tur)),mod=MANUAL&&!window.__mods?{n:'Standard',d:''}:pool[Math.random()*pool.length|0];if(G&&G.score>G.best)try{localStorage.setItem('turret-evo-best'+sfx(),G.score)}catch(e){}G={tips:{},tipQ:[],tipT:0,rel:{},rels:[],t:0,wave:0,waveT:0,gap:2.5,queue:[],qt:0,foes:[],shots:[],eshots:[],units:[],fx:[],txt:[],ts:[],wallHp:100+15*ml('wall'),wallMax:100+15*ml('wall'),lv:1,xp:0,score:0,kills:0,bossK:0,coin:(MO.coin||105)+20*ml('coin'),st:{dmg:0,rate:0,bspd:0,pierce:0,wall:0,regen:0},shake:0,phase:'play',pending:0,banner:0,paused:false,hint:9,speed:sp,best:loadBest(),cur:{l:2,c:1},sel:null,built:0,log:[],mod,perfect:0,repairs:0,ev:null,evNext:null,evEnd:0,evFlash:0};G.wallHp=G.wallMax+=mod.wall||0;G.wallAt=G.wallHp;if(mod.d)G.log.push('本局变数：'+mod.n+' ('+mod.d+')');
  G.built=0;G.next=prep(1);G.hero={hero:1,l:-9,c:-9,x:HX,y:H/2,form:'base',aim:0,cd:0,bi:0,recoil:0,sumT:1,miniT:0,flash:0,hp:100*(MO.hhp||1)*(1+.15*ml('hp')),max:100*(MO.hhp||1)*(1+.15*ml('hp')),dead:0,hurt:0,sk:3};{let d=0;try{d=localStorage.getItem('turret-evo-tut')}catch(e){}G.tut=MANUAL||d||MO.noT?9:0}$('menu').classList.remove('on');G.k={};G.mx=null;G.moveTo=null;G.touch=!MANUAL&&window.matchMedia&&matchMedia('(pointer:coarse)').matches?1:0;$('pick').classList.remove('on');$('over').classList.remove('on');ui();panel()}
-const need=l=>Math.round((14+17*l)*(MO.xp||1)),baseCost=()=>Math.round((25+4*G.ts.length)*mv('cost'));
+const need=l=>Math.round((14+17*l)*(MO.xp||1)),baseCost=()=>Math.round((30+5*G.ts.length)*mv('cost'));
 const at=(l,c)=>G.ts.find(t=>t.l===l&&t.c===c);
 const cur=t=>{const f=FORMS[t.form],s=G.st;return{f,dmg:13*f.dm*(t.hero?[.8,.9,1.2,1.75].map(v=>v*(MO.hero||1)*(1+.06*ml('hero'))):[1,1.7,3,5.4])[TIER(t.form)]*1.2**s.dmg*mv(t.hero?'hero':'tur')*(!t.hero&&t.c===1?1.15:1)*(f.pellets?.85:1),rate:1.9*f.rm*1.12**s.rate*mv('rate'),spd:430*F*f.sm*1.1**s.bspd,range:Math.max(W*.5*f.range,95)*1.07**s.bspd*mv('rng'),pierce:(f.pierce||0)+s.pierce,lanes:f.homing?9:f.pellets||f.flame||f.splash?1:0}};
-const TIPS={fly:'Dart: flies over turrets straight for the wall; melee cannot reach it',gun:'Gunner: fires at the main turret; red bullets can be dodged',tank:'Ironclad: armoured, needs high damage per shot',cat:'Bombard: shells turrets from afar; short-range turrets cannot reach it',split:'Splitter: breaks into two Triangles when destroyed',heal:'Healer: heals nearby enemies, destroy it first',bomb:'Bomber: explodes beside a turret, stop it early',elite:'Elite: golden ring, triple health',boss:'Overlord: shells turrets and shields nearby enemies; destroy it for spoils'};
+const TIPS={fly:'Dart: flies over turrets straight for the wall; melee drones cannot reach it',gun:'Gunner: fires at the main turret; red bullets can be dodged',tank:'Ironclad: armoured, needs high damage per shot',cat:'Bombard: shells turrets from afar; short-range turrets cannot reach it',split:'Splitter: breaks into two Triangles when destroyed',heal:'Healer: heals nearby enemies, destroy it first',bomb:'Bomber: explodes beside a turret, stop it early',elite:'Elite: golden ring, triple health',boss:'Overlord: shells turrets and shields nearby enemies; destroy it for spoils'};
 function tip(k){if(!TIPS[k]||G.tips[k])return;G.tips[k]=1;M.tip=M.tip||{};if((M.tip[k]|0)>=3)return;M.tip[k]=(M.tip[k]|0)+1;saveM();G.tipQ.push(TIPS[k])}
 function mkFoe(type,w,x,l){w=Math.round(w*(MO.ramp||1));const b=ET[type],sc=hpScale(w);l=l==null?Math.random()*LN|0:l;return{type,l,hp:b.hp*sc*mv('hp')*(type==='boss'&&MO.bhp||1),max:b.hp*sc*mv('hp')*(type==='boss'&&MO.bhp||1),atk:b.atk*1.1**(w-1),spd:b.spd*F*rnd(.9,1.1)*(MO.spd||1)*mv('spd'),size:b.size,armor:(b.armor||0)*1.07**(w-1),fly:b.fly,x:x||W+rnd(20,60),y:laneY(l)+rnd(-6,6),t:rnd(0,1),bob:rnd(0,6),flash:0,burn:0,slow:0,sp:5,xp:b.xp,sh:rnd(1,2.5),aim:Math.PI}}
 function float(x,y,s,c,big){if(G.txt.length<40)G.txt.push({x,y,s,c,t:.7,big})}
@@ -252,7 +252,7 @@ function update(dt){
  for(const t of [...G.ts,G.hero]){if(t.dead>0)continue;if(t.stun>0){t.stun-=dt;continue}const c=cur(t),f=c.f;t.cd-=dt;if(t.recoil>0)t.recoil=Math.max(0,t.recoil-dt*8);if(t.flash>0)t.flash-=dt;
   if(G.st.regen&&!t.hero)t.hp=Math.min(t.max,t.hp+t.max*.006*G.st.regen*dt);
   if(f.melee){const R=f.melee*(.55+.45*F)*mv('rng');t.spin=(t.spin||0)+dt*(5+c.rate*2);if(t.hero)heroAim(t);if(t.cd<=0){let n=0;for(const e of G.foes){if(e.dead||Math.hypot(e.x-t.x,e.y-t.y)>R+e.size)continue;n++;hit(e,e.type==='npc'&&!t.hero?c.dmg*.4:c.dmg);if(f.slow)e.slow=1.6;if(f.burn){e.burn=3;e.burnD=c.dmg*1.5}if(f.kb&&e.type!=='boss'&&e.type!=='npc')e.x+=16}
-    if(t.hero&&G.npc&&Math.hypot(G.npc.x-t.x,G.npc.y-t.y)<R+17){npcHit({x:G.npc.x,y:G.npc.y});n++}if(n){t.cd=1/c.rate;t.recoil=1;G.fx.push({x:t.x,y:t.y,ring:R,t:.12});SFX.shot(.7)}else t.cd=0}continue}
+    if(t.hero&&G.npc&&Math.hypot(G.npc.x-t.x,G.npc.y-t.y)<R+17){npcHit({x:G.npc.x,y:G.npc.y});n++}if(n){t.cd=1/c.rate;if(!t.hero)t.hp=Math.min(t.max,t.hp+t.max*0.02*Math.min(n,4)/c.rate);t.recoil=1;G.fx.push({x:t.x,y:t.y,ring:R,t:.12});SFX.shot(.7)}else t.cd=0}continue}
   let b=null,bs=1e9;if(!t.hero)for(const e of G.foes){if(e.dead)continue;const d=Math.hypot(e.x-t.x,e.y-t.y);const dl=Math.abs(e.l-t.l);if(dl>c.lanes||d>c.range+e.size)continue;const sc=d+dl*70-(e.type==='cat'?40:0);if(sc<bs){bs=sc;b=e}}
   if(t.hero){heroAim(t);if(t.cd<=0&&(G.foes.length||G.npc&&(G.npc.tgt||G.mx!=null&&Math.hypot(G.mx-G.npc.x,G.my-G.npc.y)<50))){fire(t,c);t.cd=1/c.rate}}else if(b){const d=Math.hypot(b.x-t.x,b.y-t.y),tt=d/c.spd,mv=b.stop?0:b.spd*(b.slow>0?.5:1);t.aim=Math.atan2(b.y-t.y,b.x-mv*tt-t.x);if(t.cd<=0){fire(t,c);t.cd=1/c.rate}}else if(t.cd<0)t.cd=0;
   if(f.summon){t.sumT-=dt;const mine=G.units.filter(u=>u.owner===t);if(t.sumT<=0&&mine.length<f.summon.max/2){t.sumT=f.summon.every;const arch=f.summon.arch&&mine.length%2===1,k=f.summon.k*(1+.05*G.lv);

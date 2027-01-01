@@ -359,7 +359,7 @@ EXTRA.update({
 })
 EXTRA.update({"主炮倒下：暂时不能放置或进化":"Main turret down: no placing or evolving","　主炮倒下":" · falls","次":"","　击倒中立炮台":" · neutral turrets destroyed"})
 EXTRA.update({
-"飞镖：飞越副炮台直扑城墙，近战打不到":"Dart: flies over turrets straight for the wall; melee cannot reach it",
+"飞镖：飞越副炮台直扑城墙，兵打不到它":"Dart: flies over turrets straight for the wall; melee drones cannot reach it",
 "射手：会向主炮开火，红色子弹可以闪避":"Gunner: fires at the main turret; red bullets can be dodged",
 "铁甲：有护甲，要用单发伤害高的炮台":"Ironclad: armoured, needs high damage per shot",
 "重炮手：远距离轰击副炮台，射程短的打不到它":"Bombard: shells turrets from afar; short-range turrets cannot reach it",
